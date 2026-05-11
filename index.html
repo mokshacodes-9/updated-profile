@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Max — Developer & Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0C0C0C;color:#D7E2EA;font-family:'Kanit',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-btn{background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);border:1.5px solid rgba(255,255,255,0.25);border-radius:9999px;color:#fff;font-family:'Kanit',sans-serif;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:14px 32px;cursor:pointer;font-size:0.85rem;transition:transform 0.2s ease,box-shadow 0.2s ease;box-shadow:0 0 30px rgba(182,0,168,0.3);white-space:nowrap;text-decoration:none;display:inline-block}
+.contact-btn:hover{transform:scale(1.06);box-shadow:0 0 55px rgba(182,0,168,0.55)}
+.live-btn{background:transparent;border:1.5px solid rgba(215,226,234,0.35);border-radius:9999px;color:#D7E2EA;font-family:'Kanit',sans-serif;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:10px 28px;cursor:pointer;font-size:0.78rem;transition:all 0.25s ease;text-decoration:none;display:inline-block}
+.live-btn:hover{border-color:#D7E2EA;box-shadow:0 0 22px rgba(215,226,234,0.15);background:rgba(215,226,234,0.04)}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.85s ease,transform 0.85s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:#0C0C0C}::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px}
+@keyframes marqueeR{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeL{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:0.55;transform:scale(1.07)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.portrait-wrap{animation:floatY 4.5s ease-in-out infinite}
+.mcard{transition:transform 0.35s cubic-bezier(.25,.46,.45,.94),box-shadow 0.35s ease;cursor:pointer}
+.mcard:hover{transform:scale(1.04) translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,0.75)}
+.project-card{transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s}
+.project-card:hover{border-color:rgba(215,226,234,0.18);transform:translateY(-4px);box-shadow:0 40px 100px rgba(0,0,0,0.5)}
+.svc-item{transition:padding-left 0.3s ease,background 0.3s ease;cursor:pointer}
+.svc-item:hover{padding-left:2rem;background:rgba(0,0,0,0.03)}
+.tag{background:rgba(215,226,234,0.06);border:1px solid rgba(215,226,234,0.1);border-radius:9999px;padding:4px 12px;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(215,226,234,0.5)}
+.social-icon{color:#D7E2EA;opacity:0.4;transition:all 0.22s ease;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.social-icon:hover{opacity:1;transform:translateY(-3px)}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" style="min-height:100vh;display:flex;flex-direction:column;overflow:hidden;padding:0 5vw;position:relative">
+  <div style="position:absolute;top:-8%;left:-4%;width:520px;height:520px;background:radial-gradient(circle,rgba(118,33,176,0.07) 0%,transparent 65%);pointer-events:none;z-index:0"></div>
+  <div style="position:absolute;bottom:0;right:-4%;width:420px;height:420px;background:radial-gradient(circle,rgba(182,0,168,0.05) 0%,transparent 65%);pointer-events:none;z-index:0"></div>
+
+  <nav class="fade-in" style="display:flex;justify-content:space-between;align-items:center;padding:2rem 0;position:relative;z-index:10">
+    <span style="font-size:1rem;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;background:linear-gradient(90deg,#D7E2EA,#8899AA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">MAX</span>
+    <div style="display:flex;gap:2.5rem;align-items:center">
+      <a href="#about" style="color:#D7E2EA;text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">About</a>
+      <a href="#services" style="color:#D7E2EA;text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">Skills</a>
+      <a href="#projects" style="color:#D7E2EA;text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.5;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.5">Projects</a>
+      <a href="https://wa.me/919753340579" class="contact-btn" style="padding:10px 24px;font-size:0.75rem" target="_blank">Contact</a>
+    </div>
+  </nav>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:5">
+    <div class="fade-in" style="transition-delay:0.1s">
+      <div style="display:inline-flex;align-items:center;gap:0.6rem;margin-bottom:1.5rem">
+        <div style="width:8px;height:8px;border-radius:50%;background:#B600A8;animation:pulse 2s ease-in-out infinite"></div>
+        <span style="font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;opacity:0.4">Available for work</span>
+      </div>
+      <h1 class="hero-heading" style="font-size:clamp(3.5rem,13vw,11rem);font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.88">Hi,<br/>i'm max</h1>
+    </div>
+
+    <div class="fade-in" style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:2.5rem;transition-delay:0.25s;gap:2rem">
+      <!-- LEFT -->
+      <div style="flex:0 0 auto;max-width:220px">
+        <p style="font-size:clamp(0.64rem,1vw,0.82rem);font-weight:300;text-transform:uppercase;letter-spacing:0.07em;line-height:1.85;color:#D7E2EA;opacity:0.6;margin-bottom:2rem">A developer, creator &amp; aspiring data scientist building aesthetic digital experiences</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <span class="tag">React</span><span class="tag">Python</span><span class="tag">ML/AI</span><span class="tag">UI/UX</span>
+        </div>
+      </div>
+
+      <!-- CENTER: REAL PHOTO -->
+      <div id="magnet" class="portrait-wrap" style="cursor:crosshair;flex-shrink:0;position:relative">
+        <div style="width:clamp(150px,22vw,310px);height:clamp(200px,28vw,420px);border-radius:50% 50% 40% 40%;overflow:hidden;border:1px solid rgba(215,226,234,0.15);box-shadow:0 0 0 1px rgba(215,226,234,0.04),0 0 90px rgba(182,0,168,0.22),0 50px 130px rgba(0,0,0,0.65)">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAH6AYoDASIAAhEBAxEB/8QAHQAAAgMBAQEBAQAAAAAAAAAAAQIABAUDBgcICf/EAEoQAAEDAgQCBAgLBgQGAwEAAAEAAgMEEQUSITEGQRMiUWEHFDIzcXKxwhU0VIGDkZKTodHSI0JSY8HhFkRz8Ag1Q1NisiTi8SX/xAAaAQEBAQEBAQEAAAAAAAAAAAAAAQIDBAUG/8QAJREBAQACAgMBAAEEAwAAAAAAAAECEQMSBCExQSIFEzJRI0KB/9oADAMBAAIRAxEAPwD8zqLnUTxU7WOlz9YkDK0Ha3f3rj8I0n877A/NBaUVX4Rpf532B+anwjSfzvsD80FpRVfhGl/nfYH5ofCNJ/O+wPzQW1FV+EaXsn+wPzQ+EaT+d9gfmgtqKr8IUv8AO+wPzU+EKX+d9gfmgtKKt49TfzvsD80fHqb+d9gfmgsKKuK2mP8A3fsD80fHKb+b9gfmg7qLh45TfzfsD80fG6f+b9gfmrodlFx8ap+2X7I/NHxmDtl+yPzTQ6qLn4xB2yfZH5o9ND2yfZH5poOol6WHtk+yPzTB8R/ef9kfmmqIoj+z/id9kfmmAYT5Tvs/3TVCKLp0bf43fZ/umETT++fs/wB01RxUXcQA/wDU/BMKW/8A1B9SaorKK14p/MH1KeJn/uD6k1RVUVsURP8A1B9SPiBtfpW/UmhTUVk0lv8AqfglNOB+/wDgmhwUXfoB/GfqSmNo/fP2f7pqjkonLWD9532f7pC6IfvP+z/dNURRDpIu1/2R+aUzQjnJ9kfmmqHUXI1MA5y/ZH5qGqpxzl+wPzTQ6qLj43T9sv2B+aHjlN/N+wPzUHdRV/Hab+d9gfmp47TfzvsD80FhRVvH6X+d9gfmgcQpf532B+aC0okgljni6SLNbMW9YW1Fu/vToKGNeag9L/dWYVqY15qD1n+6stBBqood0UgllLKIqgWRsoEUEARsoEUBCPoQCKAhHcKN3TWSABNZSyIWkFqYBBqYIGC6N2XIBdQdEB5pwufNdL9iB2rqw2XJh0TAqjtmTtK4tOi6NKDqCmDjsuYKZpQdQdk4cuTTZMSgYON0xeuRKHegZziUjiCoe5KVBCdFyebp3HRcnFUK9cXELo8rk43QI49i5uRdulcoObt0rtUxSnUoEOhQITFKpSAUqJKBUUrkpCYpTsg1cJ+I/Su9jVaVXCfiP0jvY1WlBQxrzUHrP91Zi0sa8zB6z/dWagCayCIOiolu9FBFAQEbIBEIIAioN0eaCAJgFEQgItdMltqmF1Yg20UAuiERsqIAnal5pggITBAJwgIThICnB1VQUzUnNMDZFdWldFxZougKiHanBSApgUU6bNpZcwVCUDg2RLtFzB1R01QQlKXIPcClJVEcdFycbJydUhUCO1SFO4pCVRzcNUjk50O6Ryg5ndKQnKBQcylKcpSpSFISFdDeyQ7qKXkg4I81HINLCviX0jvY1W1Uwv4l9K72NVq6go4z5qD1n+6sxaeM+ag9Z/urMQQBFRTmqGCiilkBCgURCApglCYBASEWqC9kQEBCIUUC0ghEoWTAIIAmCATCyApgUhTBAw2TIBHmqhmlMO1KBewG6tS4fXQQiaejqI4yLh7oyAfnsg4hdAuQva9tE4KiujSjm1SgqAIHBKIKUIhAVCdEO9AnRAHG6F1L9qUoI7ZISmJXMoA7dIU51SFUI5LdM5LbRQI4pDqmdulsgAQKYpVKARdIQnOyRyilsooUEGnhvxL6R3sarCr4b8S+kd7GqwoKWM+ag9Z/urM5rTxnzUHrP91ZgVBsmCBRCAhS6nJTdBFAiE1kECYBABMEEG6ZAalFEQbp7IBELQNkQgiEE5oqckOaBwmC56pxqdEDDdX8KwvEcUe9tBRzVBZbNkbe1zYL1eF8MYfScHQY3ijpHzVry2ngY3UgG2h7dD6AvaYRU8P8I4b485xdVsa4+Kgm+YCwyOItv+9Yna1t1xz5pj6jphxXL6q+DzwYYzh80eNY9SSUcTJOoCG5mkC97O+bvX17A/CBhZxP/D9ZSU1W62UxsY2d7rC563WJPcO1fGaXwhuxSKefiZ9Q+juQaKIn9oHWAc59zaxOvPUa6G9jD+LsSlc3D8ErKfAYnuDi6hph0rg7Ul8hNzfla9u5eXPvnd2vRhMcZrT9O8HUfCtW51ND4MmQRu0fJJhbGNfrza43PpyhZvha/wCHjhPiTCpK3hnDYsGxW2YNp2BjHnsLbgBfFcNZQcO1keKTcRU9VUPGe1dWSVDpCBmLi3KBsefYb3X0ngHwzYBhFT0VfxJSPErgMglHRM5Wa2/V1GvpVwzyx9Jnxy+4/MXGHBHEfCdfPR4zh09O+E6lzC24/iF9x3jReaJ7F/RT/F3g28IVHLgtTiGCYoHstJSyytL235jmNxqF8R8Ln/DXRzRnFPB7URw5hc0NRI5zZP8ATfY/UfwXqnLP157hfx+WQ5NdXMbwTFMFqpKXE6GelljkMZ6SMtBI3tcaqgCusu2DkoJbo3QBxQvZElITzQS90HHkgSlOyCXSOTXulcqFJ7EqayWygQqHS6YoEIE5JTonKVSkI4pSmKUjVRSpXaJyCECAg0cM+JfSO9jVYVfDfif0jvY1WFBRxrzUHrP91ZwWljXmoPWf7qzQqCEQgjyQEKKIhAQEwQCKA3TBIEwQEFQ6lRFAQmJSgIrSDdEJUwDiQAN9kEupe+y9FgvBfE2LVHR0WB1s4Bs4tjNm/OvomCf8P/FNdI1kjPFszA/PO1zGtF7WOl721O4WLyYz7Wpha+PxxSvYXtjc5jfKIFwOS9x4PuFJ3YzS4hi0HRYaGOeZJYzkLiy7W8r7hfS6fwZcLYOI3zYqwy2dDO0RteDuczBcOcOra/K/bZeb8J2O0UfDeG8N4ViEkkEFO2ORzrdbo3SBh3Nhldqud5pfjU47+vP45xLIK10zJSaWle5lGxgGSNhvfK06NvYE9xAXlKquqq6rfUTykvBu4Ou7Nre1hsFl4rirnPbEDHIA0WcG6g+ntXGgIqXGndJ0DiCWOLbhxH7p7B2HtOumo59f117fjRbiFDLURgxhjYfJJFy9wvYm/pXpf8UVslPFhIqDDSujDWNjaYmuNudiBfvdcEa2C8XUQGE3mFhluHsfmjcew9h3/DbdaGHNgb1qnD+rIejJp32ue8bd/alxlWWvXYVTYViUr6STEJnzmRuWCog1BOmV3XactrWJcW37L3W5wK+po8QcKiiloJ4JbROZC1zBrrdliXNuALgkW5rKoKCgdgTTXGCYsA8UrmymGWO5uWkluR27urfckm9wVv4Tw/TMApa7Gn0zWS5WA2khmIGgdYgtdbSwINtrgLjldz66YzV9x+hcCoMDrKGN1RQ4KayYA55cPaBM4E2cXZj83byK2P8ADnEFHUibDpRCXPMh8VqJGMkJFjeN5IaLgCzXc73B3/P+F8EY5hVbNNh01ZE2mfl6GCoe6N47mAFwG+g1tY6r6Jg2M8U0VFTmuqJK+B9s8bCbuFrZXNHXBaRoRqLG97BYl/NtXH9jX8I3CeH8TxxUPG9HUQ1TY2dDjUMHSx3OhEhiI079F8J438B/FOByunoZKPE6A9aOSmeSS3ttb8F9loeJuMzUOkwWvqZ3RMLxTPqWTNkZv1Q7na/kv23sV1Z4Sq0wy4fxXgjcPdM3K2KvbkbJyd17Zet327tFZyZ8fvFOmOf1+RK6B9JWS00gcHxOyuzMLTf0Gx+tcC5fePDF4KJaojF+CaOkq4S3pJYKae8jGnbqkkWHcV8MxGiqsOqn0lbC6GoZ5THWuPSvdw8uPJjuPJycdwuq4l10CUt1Dt3Ls5AhzUKBOyKJsEpKDiSdkCVASkKijjogUHVQqXuoSgVw7UpRcUpNlKIe5cyU/JI5RQ3CBRCDt0GlhvxP6R3sau64Yd8T+kd7GruoKWNeag9Z/urOWjjN+igt/E/3VnXVER5IDdEIIEyARQMFCgCigITJQigbkoFNVAge6gKBQOy0jrC0ufc+SCtvCZ6dmIDpKV0+VpAbezgbaHbYHW3YsdzHwu692OaBlB53F7/1V/BozLVx07I3TzVBytaw9Yn8lyzy/HTDH9fYvBzj9Q2lfA6FhdJKx4hjaQ6SJpIfme7ydXNOo/c5WC2Mf8IGPUOEksmbG0OLHZarM9tiHC4BIv23set3a+UwGmqMNwV2LSYhE91OXGKmp8xADTYucTqRmGW2l7Ec147jnHXy4g3MWvheMxja/TN83tXn6brr318VsS4nxBssM4rXygw5HF5GZp1B9AI/3zXl6quiqWzmSeaGcnMwg9V3aD39h+bstTrZo5JHEElp8lUy9o6pJI7HLtMJHO5V1OYtc+7XAC2YCyVvSuNo3NJ7AQFzDgzyHekIBzXG7t/St6Z2uxVFZSMIkZNE1/VIcCGu7iDoVew3EXMqxO2OHI2xdlOQD06hUKeZ5FmTskGW3Rz2I9AvoPToulPTiVr2Nc6Cpto0g2eDy019o9CzZGpa99h9ZU09Q/EMIfFU0UkZilj6MZ2dt2t0k0v1i2x1O40s4bjmEul6eSompXRjMBcsa7/xOhIF7iy+fYVUV1BIZqRzWHVkjHA5JBuWnlbb0aELYoa7FszRPJDIyRhc6QvDiAORNwfxB230C5Zce3Wcj7RgfGuHShkrcTqaTpNIi5zWsaTa7RkDjrfsPeva0WK0ppX09fU1kcr4y9jZQ2XpTa4yk5SOZIsL67GxP5uoYqZzjLVQVVREDq6J5uw9lsrreg2vZbeAY46injgo6yGKnscpc7LIwm4s7TNcW31HZuVz/syfG/7tv19N4vqoa6TpWVkzBTh0zn+LPYYnEEWtGXNBNtzl3FzpY8eGvCbHVyU2D4lgbcbZ5PTx1PSy5iNT1ngt156AW5pcHxekfFBBizadrw7OI3RGcvjdob3uW3HM5baqxxf4PMMx+GSs4bdLSBmQUrckkji4i2V+Rug/8yTsRqt9JXPtXq+BcY4W+GGfA9Y7BXudlkE0xMUh0uDyuBppzN72WD4buB8PrcOqOLKbCZ5WNdaepw3Ll2vnc21iO3Y99rFeLh4P8JOGSS076atdTNjMv7J/SQu0HV1cTsdjcWv2L2/g64xr+Hpn4di1RRxQVrsk9NWOlfThtyXZQQWtOzcovttzXG4Xjz7R17zPHq/PFXHDE4dDP0rSObcpHpGo+olcCSV9a8MHg0gw2ufjnDtSJ8Hq7yRWYS1n/jdo0+e1+1fIzcGxXv485nNx488LjfZkpUB0R5LowBKRyc7pTdRSIlTmgSgHcgQoUN0CuQKjt1DspVKUpTEpXKAIHdC+iiDTw34l9I72NXdcMN+J/SO9jV3UFLGfNQes/wB1Zq0ca81B6z/dWaqGRCUapggYaqIBS6BhuihZFARujshZGyBkRul7kbdqAgOOwv3K3TsDosksRBabh40+YrhDCXusHWPZbVSrqHsYKOmL5JHkNDGi5ceQAWcsvyNY4/tccSqyKnKwiQMblYDs1fRuBuFZsJoqXiPHpTSySt6SCCRpzZAWua6wIIJII3Gh+rp4PuDm4Gz/ABHjkDJaoAeJwkghstzpa2rhbUnRu2+rcjwg8RVddVTdHJ+0B/aFotnboBf0AD5ljS27WcUx4UbWUzpHiAWADSLBhdcgAWANxf0heIxdzaiYujkY9h1BB27lXqMSkqIhFK0FjSToLW7v99qpl/Ru6pOU81qTRsr4yHOsdRyK5vu7R7S030vsu+Zzm3Ybu5hMybK9ueKzmG4Jbv3Ec1WVUst5TXAjcWRyg6A39KuSkvp2gMBIOju7s7LKu1wa0h8d7jc7jvVNJFSmUgBwaT2ldYqWqY8SRucDHqCL3HeLJY3l2gd6DewC1sGxB1M8NdG2obfM5pc07DTQg3CzbY1JGa2un6Z7y1j8565LAL+nRaWH4pTRUz4XYXSyTOsI353NI7dQ4D6wQvW4rinDuMRRQTml6kYAkMGSYWGjSLkd3VNrcgdFkV0WAytbDQU7BJEC5skptn20Iz2HOyzvf41rX6fCK3DpyyAx11NI/R8kNUOq3ssQGu9G69lSOpMJpI3y1YxCibZr21cwEsbXDk0u220B1+dfPKdtbEHHDGFj3khzQWvBFtg0EnutrdXaLF5IHRU9Y+ne0AggRdHve48jT0gKXHZMtPqfCXHENFVllJFTmOEAQNDHNax1zcDQ7nsB5WtuvdR+FU02HUbHMmZVziwpImucAWm40JuL66kWt9a+AyYngkVVK5uGirmBztfT1j8jABexDhffW4tzWjgXEdXFG6Sm+DKeaQNLAGl7nsbu3K69zfUHTW+qdNFy2/TruL2YhhUbsSkqqOiqHkMu9pjLiercOaSTfLYGxuNOZXjuKfBdwpT4UcSqsWhnilD3snc/9qHvIyRsijaMwOtzfnzNl81pOLePKGkfUwxY1JnnLr1FwxwOl2stkAFx1rHXnqAvqmB8UxYjTt4c4tro8SnMEdSA+pL3OY+Nrmg5dc1ngG2ltLm+s1Ym4834I+JTQYjUcIY3WdLg0wyRS9GA1wy5WubryIFg3e5JOmvk/DRwU/g3EpJnthqKOpLhC9zczy6wNuroNCDf6l7/AMJnC1BDV0+LmeRsTmxtpIYaUsDSHZg0AguJIuANxbbSy9n4YuF4uLPA7Q8Q1dXJHiuHwBr2046QTX3IBsSRqb6aAg9gzMdZbjXbeOq/HAKl087GseQ1+bXssuY7l63ASlJTE8kpQKgQiSlcdEAOhQKiCAFBElKsqB2SFO5IdEE0slcooUGlhvxL6R3sarCr4Z8S+kd7GqwoKONeag9Z/urNC0sa81B6z/dWaEDBFBqmyoKIQ3RCBkwSg6ooGupdAKIG5rtHDNmFoyA7ySRopQxxy1LI5XFjXaZgL271qOwnEKdzKclpErHSANkaRlaDmJ10sAd9rLGV01jNqr44IIy2eqHTG9mtBcRp9X4r2fg8wV9HUsxSmjfFibM3/wAqaEOZTADzrcx8oEgtAF7NJJAdpw4Y4YgZgA4mxd8VSTI2OjoWNLn1LjewNxZrQAXG/LKdiL+o4q4pw5tRVDDZ2sgqYHteCbBpJDwCAeRs09qzPTWV268eYqyDWEltBSwQwUcTiC65bmc8Hc6EC5JuQTpdfJcQkBkfO0B5nAD7HcWOv4q3xJXPqGUuSpz9HE2JzXD+G9nfVYfMsPpzlcHC+txY6DQj+q1GVeena03jcLOGhHLuKquY4EjWyuSPY45QAbHe+qWTKAA8A6elXZpTPV5j2oGQkWdc9hXR0jdmMB70BETq4gKokcsjW5Wk29KjngixGvaleDs0uISWI3Q2Yksda1iOxO0kkEhp/BLe4GfQ8k0eW9y6x5aaXRGl0M9U9jZmRskIaAS0j0Gw3O2ttV6Lh2PBKV0klbQx4zWODmx0kEr4Te1y6+m1j1QASfx8l08jiHTySPLbDV3YvQ4JxHIa102J4nVQx5DeVlNHPISAA1ozi+tgCcwsBz2U9tBjtFLS+LVFRhmIUlPVtL44qiZsjnAGxc11g4Nvcbbg6myrZXNqo3TYcHxNDf2T2uLyCNyQRe+91mTTy1lR09VU1ctmhrS5xeQOQ1Oy9HhmNY3TwxUAdNLTC4ZHVUudrL9lwbbcrINrDsebSUMlC7hKalc6Mlr4oHMc8O/iJ1cLbX25brb4blp8PpjPPhTaenex3SSTAmQ5gQbOc64FiNgNR6Fgy1OGiB8da7xBxAL30ZnaZDb+B1m31N7BVaanoXzgYThbqkvZlEtXIwi/aA5oF7DbX51B6aXjKqqJGHhegr3UlPE3J0kDHxQkCxJbYXNr6vLr9gWdwzidTgmNNr5scpaeZ4EhkANQQ93IhzsuYabAgG3Ybc8WON4nTSvjwR4w6lhbkDYC2N8gNmmxAL3c7a6XvpoM5mGcRUlM6Z81dhtPG94D5JDE4SDygGtBc7W+oOoB9CqPd8Tcc4TjOL4U/Dzi2KU9O4iSmmqABM4alxsOqwA2B18klfW/BLxRUcbcL8SYdX07Ioq5oFFSHXrEN0ZlsGNABFgBvqN1+bIKCow+vpqmWoEFGwZv2dopAAA52hddpPIXudLDVeq8FXhAocG4jEVHTyw+NO8WhlaS/wARhJ8mIG1ydyTa7tSTrfnlPSz68jxdh9dQY5UxV1F4pIyQtLBHlGnZ+axiLCy+leGuoppeITVRtbMyqZndOyV1pXjTNlN7b3252XzY6rpx5dsZTLHV0VAnRE7pSFvbOiE63QumsgAqBzQOiJNkqmwpKF0SlPaoCSkcdUbpSgBQKhOiBQamGfEvpHexqsKvhnxL6R3sarCgpYz5qD1n+6szktPGfNQes/3Vmi90BCig2UVDIIhRAQmCQFNfRAyeNud4aLXJ5mwXIFdIbF2uoHK+qDVpsIqJmMcWOa0nrWGtluS8OVzGUks/TNgdMKaJgcC94J6zQN7nMdLc03g3grcRqZGsj6SmgZneJBdrBfWw7d/SfnXt8dxRtG+TEIHMbXYcD4uSbtuSRmHIFwBdbe4vrquFtt9u0kk9OPFeO0uFUvRU8MfSZRTMjcQ5tI0NJ6NlhYeVrqdba7r4/jNaZ55pHAtZI7cf73V3H62KqpnyveTUPe6VxPO5H5/gsSOpjfTuhmAve7X63H+/6rcjBc7n6BxAGmy4vlDW5bhx7106FwcSZLjkSdUobEwZnAuI57BVPZASG5ra9ikji4WJGnYkLi91xbTZK5+mUbLSHa7LvqVHSX3PzBcTcpmsvqUR1a7sCbKS25aT3lNHGcukYv2nZO2Mjyna9jdUCeLl0bpB1w3ctF7KR07y0uIGnfqrjXRADK0RECxIO6R0uZx6tv6lTbWlfo2G735rAaW0WrR0dO8QuLHyskYSb3a1jtQATbXYHTttoqUErQ7rMY7uLbrSkrpHUUdOHMjY05rNJBPp1t+CUj1UbqGGCmpPGcPnayJosJZHmlNzpmIGUE3dZpI1T0+NYbCIaalixWapMzs8lPXEEtsLFtw6x8rdeQOIPjoOgMEOXNnN2MzPPZmAvbuuutLjFW+SkaxkEAp5A6NkUeXM7tda2b5yVNLtvuwrhXEMeqGNqcbiJqC1pmlbI+Qa636Ntje1we3nZa1Vw9S0dVmpqiqtExrg2qjE5ae0hwa0dyr8O8U1GEh0OE4NF407rGecNB2vYNAB09J0v83u38W8Q1UtIyeponxvDulcXmIhxOjWiwOl9xcX/eHKbqPJYXjWO4dK6YxyGoJzF7riOJoBy23DTZziGnmTbVWeMcdklnoInZaWuByyl4aZWNAuyzJNhqTc2GultVsYhhDp8GrcSqMHxSfoZjkfDnc3KGnruLnXA3Ornbat5r5FjlTM+aoka+V0ryXSyOd1nOJ2007OSaGhxdiuemhwdtQ9zDaWU9EGHO4AuJ0BcdtTa9vRaxwthmGshc+GqnbXCZvRtdE0N6ItId0hJ0zFzBYX3dflfxVPK9k2ctDnA3IO2natzB8TjlrIxWva2J1Q2aT9nfa42/hAsMtwNBcGwCuU9E+vd+FbD6iCpp5WdG6mDS3LDZ7WEH+IaHQj8F4Ubar1OIYnKcCazDnS9FTyOYNT5BuQTpqLLybnFxJNgTros8O+um+Wfy2LjdKUboXXVyBC9lCdUhVBJughexUuoAUhumJSIIECpsELoAQgUUCg1MM+JfSO9jVYVfC/iX0jvY1WFBSxnzMHrP8AdWc1aOM+ag9Z/urNHarAbaolRRBAipZTYoIihdHkgLAXOsBc9i9twTgmE4q0xSzmGpjBJu3WwDiCBrc6ezna/iFpYZVzUzo5KaU9KDlyv1aR2BYzls9NYWS+32SHCY8BwDFCBFHUEa5X5mMDmkgC/PVhO55aWXzLijE4nteyNz47uBcL3BNje9vSf96LvxTxTitSx8Ut2NdG1jhmvnsNDc78l4qepfKX593am/NYxjeVPNM512lwuBYgm6pyhoIJOvYh0hc4EgFwUAEjutcHZdNMbBz3BoN9Nkj3X5o9GSNHDQoGNzdSPwRNluUoCe1zbbuUDO0gKojL3s0aqw0Pb5T7fOuTQOR+eyOl7NBJQdiWkdYuJ7boB1j1QVz63oTs3v2IOri1rb7uO/pXJ0hJ7uwISOubBK38UHWPQ3KOcF1+SS+m65udfQIOr5S64aBbkukL3tAsSDytyVdvILs0m2pQaNHPD07XzDOb3eXPsT85XscH4noaGn6Olie2bk7pLBveHA7jkvn8vRFrTG95d+8HNAA9GpumZlZZ5uXX5KVX0zGuL6UtghjjfWBpLXVMzpCSXA6NY55vz6xHPbReJx+d0D3eLXAkblkjc/Nk3vcWAv6Qshs0rDfpDffvSyTvmdmkOYgW2U0Wqwe5rswAGt9leoLOmHVdJI/Qk8/mVZrQXat/utfAYS/Eowx0YAsS50gA/wB6plfRPrZxKR0EDYOi6Hr5ywg6NI27x/ZZJtdeh49ijixbKJ85EbMrQ27Q3Lfyuf1LzeqcUnXbXJfehvZAm6iC6sIdkCigSpULzQ5Kc0HKAEpSigUVCgoUN0AQKKBQamF/EvpXexqsqthfxL6V3sarKgpY15qD1n+6s4BaWMeag9Z/urNVQyF7IAoooqDXVA2UCAqXQRCArtSPPTsHlAEWHZ6OxcCutKxzpgGm3alI9HxJHFT4zHTOmhrKSWnZJFLGNBmbewvrdpJB7wV5jH6R1HVZSw37xytcH6lsyVzKijbRyhrZYw7K87HbT8N1mHLKHxytBJBufZZcp6dKyC1puQbHmlAfmt29vNd5Ymg9XNb60mQM8q5HctsGAvYu6pG6IaXO0ddJnDj5N/Yg95AyhoCoeRwDcjRr2pMoGoOvsSA23vdS53JRDGw9Cgce/wCZKNSiL321QEXJvsi51tlCbCx1JS80BGup2CJfbYJXd2yAuTyQMSSiB8ygFuaICoLcvJMNd0l76AJ2g3/NQPGANeSJIJ2Nu5d4KeWUhkbC6+gtzW5ScNTOiJmsHkaNHJc8+XHD7XXDhyz+R5mVwDdDcqAAtzdiu4phVTSPJe11rqjmyD2rWOUym4xljcbquj9AHD2Lb4SynFICRc9K0WFw5wLgsKI6abL6R4OcKilhfMS1tRGbgW17bg+hcPJ5pw8dyr0+H498jlmEVfCbHVU3FtVSVs0slRAGxnProAvLEhe48Nspl47kmeCHyUlOXX3JEbWn2Lwx2Xbgy7ceOX+44c2PTkyxv5UKCinJdtuSKEKXQJWQCgVCgigUpRKBQApTomSndALmyiYbKINPC/iX0jvY1WFXwz4l9I72NVhQU8Y81B6z/dWbotLGPMwes/3VmqxERCigCKigRUQRRDmigi6QOLHhzTYrmnYRsf8A8QdagdLeRujt9O1VS97SOt3hdSS11r2Vae4da+y5tldYv0eW31sucgaNC7NbXdLI4A3ABHK6S5dqbALSUXyO0aAAEpsbkDZS1zqNUzWnawCqF1O6jQANT3rpkJbvZDoyTdTZoGjS/JE6BOWOva1h3JXNTa6J/wCRUBuU2V252TBo7FU0QgbqehO1hJ0F1CwjkVNmi/OiBdQAnYLoG2F1TSNbbQfOtHC8PNU7M57WRjexufqVBsjRpe9uYVuEVdUejgzP/Ahc8t69OmGt+3p8NfhtHOALOcNA7f2L1+HRR1EDJmtIB2NiLrzPC+CSRWkljEsrjYXFxf0c7fOvo9LSTNgiY5pOmt9PwXyfJykvqvseLjbPcYOLYPDUwnpIxqOzVfJ+JsOdh+IviHkbhff6mFjoy3LbRfJfCRSZahkoHKxWvB5r361nz+GdOzxkNy9rRzX1DgmbpHRhhc05Y2mwtuban6l83o7sq43fwuG6+ueDq8WGVGeA5HEBpPM30Xf+o3/j05f0qf8AL2/0wPDIXN8IFdA7yoI4Yj6RG2/43Xjj3L13hkndUeEzHZSAD4xlI9DQP6LyPLZe/inXCSf6fN5crlyZW/tQKX1UugStuabIFQlKSgiiIISndBCEpCOqCAFLzTOSlBEeSCiDUwz4l9I72NVhV8M+JfSO9jVYUFPGPNQes/3VmrRxjzUHrP8AdWcN0QVOSCKqoNVAFAmB5IAoUSlQTmjZKE4QF2rdrkJCxr23AII7040KDxY3bt2LNiyqMkdrgkLkBlO+i0ZmtcLEfmFUkjIdtdSVqxyLeqNU7G2Auo0HkiMoJJJJV2mlmGAudcaqx4pbe3eFYw/JNSRta0ZibH0rRcynZ1HO6w3XDLOyu+GEs2xXUshHVv8AME3wdMTtf6lvUppH7PAA35K/DFTu/faQuOXPZ+O+PBjf15qHCg4WLSDfndXm4DC5txn2XpqWmhy7g9hCueKsy52625Lhl5OW3px8XHTxv+H4bdeRzR22Cz6/D6KmaXdPmI5X3XoseMpsIrho0PavO0uFT1ryHXLidB3L08eds7ZV5eXGS9ccWU57ATkbp3p6Wlqax1omOcBueQXp24BR0UXS1hMjv+23a/pXOhw/E8allo8OisI2F2RgsO4d5XSc0y/xcbwZT/JRpsLpILPqq6EW3azrELdwrF8Eo2mNjGEj957hr7V5h2HzQytzw9KQf2gkcWga6gjQhex4awrC48Bq5qyjjmq5ngUjGuvaw3Pdf2LPLjLN5VvhyvbWEauG8TsL2RU0dIRzyOJPsXtsGrnVjQ4tsvEcP8MQ0zGzyxjpH62Gw+Ze9w2AQRNDWW05L5Hk3D/q+z42Of8A2dKtljmXgvCNRMdhr5gNW6r6FUDMLFea4xojNhc7C24ym31Ll42fXOV08nDthY+OYZA+XEIWRtLi57QNO+y+8YHRTz8RU1HBEBTxBhOQaF2lz82q+QcEU3S44Ac1owTpyN9F+mfAc2DDuIPGsSjBpZYTCMw0s7Q/hde7zs5c5jXi/p+Nx48sp9fmDiOtkxLHq+vmN31FQ+Q/O4lZ63ePaCmwrjTGcMpHZ4KWumijd2ta8gLCK+xPj4dRyW+iKBVAslTEpUQLqI2URQ5KAoEoIIUpRQQEbqFBQjdBqYZ8S+kd7Gqwq2F/EvpHexqsqCljPmoPWf7qzlo4z5qD1n+6s4FAbqc0FAiDdG6VQHVVTA6Kc1FOSAaIhCyKAhMDbvSApggLmg6j6iuLxyIPpsut+wqb7qWLtUcwA6AnXkj0YNxlN+0q1Zo2CFgeSnU7DRl9PC50fltNwqk0873HrHMd1bY58b88ZF7bEXBXpMOoqOuwKaspIoI6yB1pWHsOocO46/Uued6e7HXCd/UrxwbUAZj0g+tdYamdha3pnejMvQ8LYVT45jJjq5ejj1MUbnBvSEEaf77F24s4Sq8LrpXx0x8XJDmy9Hdo7rJ3xt606ZSdoXBsYLZI45NRzN17CGqYWtLSCCvndHSiKeaeaEg2IjYxmW5PO3ILVwSqngdlmBDCbZSbrx8/DL7j28HNlJqveOwiCup81sjjre9tU7cFjpKfNkBkt5QCvcKmOanDHElpN91s4vCBEA1tgQvlZ8uUvV9jDhxynbT5vjFJJLTPMYJl1DRyVDCmYhhL2S09bLTyN36LS57dV7U0v7UttoeVkZsDuM2QEL1YeRqaefPxt3byrsO+E601la9k8zzme97Rd3ptuvVYTQUsAYIY8xG1tlYosNZCOvCtqghY3RsYAHcuXLz2+tuvF48xvxKOhdmzPbr2LTbT5AbhWaeNtg4o1kgLQG2+deHLPde7HCRnPa3P1iqmJxNkpns3u1dqmQt1A/sqs9SGBwvcOaunH9cebWnguHYoMJxueKTKGySFhcdANAR/X6l63GuMYMCw9o8ZFRMAeiia7n325LzfE+DyVlNW1FNHnMTWTdXfRwB/An8V88nc90hMji519bnVfX4/Gx58u+V/8fEz8vLgx/t4z/0aueWpqZaiZ5klleXve43LnE3JK5XUKVfVfKMUp/FAnVREAnVQFT0qWRU1QOil0Cgh2ShEpdbIISoigAghUJUOyh2QamF/EvpHexqsKthfxH6R3sarKgo415qD1n+6s3mtLGvNQes/3VmgaoGCKUlQbICoFFLICogSmuqAoUUCglkbqIIGCl0AoQgYFRBRAQtjhKRnwsKaXWKpb0bhfnuPx0+dY110hkdHI2Rji1zSCCORWcse001jl1sr3lbhELxaJvRPb5BbpYrmX4xDTGCXFKhzOTQSt2geysoIK1tiJmB2nI8/xTzQtIvlXx8ua43Vfax4JlO0eKkpXjyswubkk6kqeLkOBt1V6SopGyPuRoFXqImNcAAMvJanLsvDpvcFu6JrGO1uV7iaJstHfmvBYCS2VrfqXuGzWpAzmBvdfO8ifyfV8b3goNpWklxFiFYpyzMA7YKv4wSLEKjUVohksSQOS5Td9Olsj0Bjj7B6FLMZYAfPdZNJiHSAa3PsVuSVx2KljcsW3zlrcodv2qq6V2fUh2nM7LkXCwBOveqdbJlJyHXYlSTaZXR6yewPPRZc0pdIBfTbRdWuJuDuRzVKR5EmUdui9PHjp4uXLb0XDWSSLEIcoMklBOGA2tcMLh/6hfBZ3ukmfI7ynEkr7zwfM2nrpHSua1hp5RqL7sP5r4HI4F5ttfTVfX8H5XxPP/ygKIXUuV9B4C81LaKHe6l0RFColN0VN9lCoge1ALm6hUUQTuUUKHNBFCggUGthfxH6R3sarCrYV8R+ld7GqyoKONeag9Z/urNutLGvNQes/wB1ZgQFMlujzQG6gSjdHmgKgQKgQPyQ5qDdQqgoKKICEboBAoCjdAKEoDbRAqA6KIPb+D3EQaWXDpHdZp6SO/ZzH1+1em6UHq8l8qw+rloqyKphNnMN7do5hfRKWriqKdlTE67Xi4XyvM4dZdp+vr+Dz7x6X8XnWyuIN1jV8ln3Gy0ekBbdUX05qKprBoL3K8uH3293J7nptYKy0bJDzOi9TSF1RZgvoNV53CY8pbEd76W7F7LCYmMlaAR6V5ue+3s8aaxUaykLIiWA3WBVUcs97Ehw2X0Cup4rWvuFUp6ODMSRyXDHPq75YTL68DQvmhmMb7h4OoW/BMS0C+/NV+JqaKHEIJIHAl92kD2rrC0tiBAut53c25YTVsWHOzdmg5KlUlreqf8A9XYSAC5CSRrXi5Nj3rOP0zvpUkcACR2KuI84Fxc3vorDw1rt7js7EjXBrcw00v6F6cfjx5XdcKmtdS0dW8Gzm08tr6fuFfHvQvrVRhlRj1FiFJQtL6hlMXsZmtmNxpr86+XYjh9dhtQ6nr6WWmlboWSNIK+x4M1ha+L513nIrgolLuoF7XiE6qFQpdUBUQ1QughUQuUUAIQUJUsglkLJkpKAFAIlRQamF/EvpXexqsqthXxH6V3sarKCjjXmoPWf7qzFpY35qD1n+6s0ICEUo3RQFBEKIISoEEQgKl1CgUBRQR5KiIkqzQYfW1zslJSzTu7GMJXoqLwd8WVTQ74NMIO3SvDUHk0Cbr6HT+CfHHOAqKyjg7RnJsr8XgpiaT4zj0bAN8sRKaTcfLhspdfUx4OuHIrmTHKmXLuGMAXF3DXBtMbv8dlA8q77ewJo2+Z963eFcRMchoZDdshuzuPZ8695RYLwTI5rY8LmkaSOs6Uhekw/hPguWVpp8KifINmiVxdf61nPj746rfHyXDLtHiGS36oXeikY2oIeQLt0J7VY4rwd2D4m5oAFPKS6I5r2H8N+0LMZIyN4LiNl8fk47hdPucXNM8dx6ChqoI6gB8rGv5EuXpsNroiWyGUADdfJMfrYMha1wLvSqGE4xXeMCJlRKWcwTdc8vEvJOzrj504r1faOJceigorU8gfK7yQNfnK8TXY1XVcrD8IyxsGjgx1rrKmq5mQnO64cNSvOzVdRE92UvMd9D3q8PiyM8/l23b6NRzRtAL5HPtzeSStVmK0jWhpkbba918thq8TmiDGF7jfS437l1ZTVgs+YFoOhDnEAd4Uy8SW+6TzMpPUfTW1cMstmOBHcU8pJN2OXhMHoJmNMsdZIeVi7RexoyfE2h7gXWsdbrz8nFML6rvx81zn8oE+hDu5Z9TUaZQTfn6FYr5Q1t7gkLz9dVW0aes4205BduPHbhyZ6er4LpJMWjxOipswqqillbCWjXM1hc23zhfP8I41qJnGj4qbHiVEBlImZd7fVduF9P8B87KbjnCZXnqNqG3vtqbf1Xhv+JHg48I+FHEqaOmEGH1jvGqLK2zTG43sPQbj5l7/D5PdxfO83D1MlTGOEKatwyTG+FJ3VVDGM01O8/toR7wXijoSF63wRYvNQcUQRdK4U0hyyM5Ournhf4ajwfHpKyhhMdFO6+Xk1x1+o7r6P1875dPDEoIXUBRRSFMVCECo8lLKAIAjfRQhAoASgid0pUBBQcogdkGthXxH6V3sarKq4T8R+ld7Gq0go435qD1n+6ssLTxzzVP6z/dWYgiIKCiBvQgVAVLoCFFFEBuilBWhhOGy1shJ6sTdz29wQcKKknrJhFBGXuPZsF6jh/BsOjrOjqZGzysFyN2hZmK1XwVSGlpy2N53Dd/STzKbh0ugpunkcc7+sSTqkR7itnbSBjKSsqIWN5RPDB9QCynY/jHjX7HGK8ZTsHh39FmT1T5nEEk9y7U80dFCZHWMh27lpNPSfDeIQwOmrsbqgSL2Ibf2KtT8ZuH7KDG5g53/eha8fgvA43iT6gFhkzC6zcPY8zZw46Js0+xvxSvdFmmoKDEWuHlQu6N/1H81mVtdhsWYPo6+kLhoHREhp/FeUGMzU8TAJXOc3yexbuASYzjj4jNI+KlBtceU/+yI74E2DFqwthFVNFH5T9WNXu8DdRYXQzmOCKBoBdNO11y4fw67LLiMNM00lI5jXlpa4Zdu1eV43xyCkojhVG89RtnlptmPNPh9ZXHPFUtZirJWkCGI9SMHQN/NZ2K1z6iGnmo3F0bxrbcHsXk6qV0shc4k+lWsIxJ1FJkeM8Ljq3sPaFw5MN3tPr0cXJ1nW/GlBTPnP7R4YRvmNlrYLT0NPUNdPMXafujQKpLSx18RkZINrghGKhLGtMMrwT2m4Xny/lNbe3ix1lLrb1Zjw2Rl31THRDk3ylRxCrpnfs4KaMRtHlObqbc1QpsPqOjLjO1jj3clYhw+B84dUzPkAFwBoF55x4433dvoWZ5TUmnGmxCukcWULGuF98ugTVdPXVsrIq6ouLi7WCy3I3RR0pigibG3mbLlQsjZP0j3Znfujs9KXOY+5Gc+KT1btdwjD200Qa24HYVrseG6X9CoOqWhum5KElSYm53XXjsuV3W9zGagYtM1kZN15xkjppzIdv3e4JsUxB9TK6FrSBfUoUrdrnbkvRrri8++1eu4Hqn0uM0kotdszD+IX2b/ih4WHHfgni4kw2PpMUwJplc1upfTnzg+bR3zHtXwjCJOimbIHbEFfevBnxfE3D6mhrnh8EsD43tdqHNLSF58ea8XJMo7Z8M5cLjX5M8HbRNxFG3U5Rew56r69x4yDEad2GS2D5omgX3bIBcFeQ4ewRmFcZ1k8Ia2lef2RJtYXuQtfEMQNTi8koeBY9Ua6EL9Dx5TPHtH57kxuOXW/j5PUxPgnkglaWvY4tcDyISBep4/w/LUsxWJhDJ+rJ3PHP5wvLBasIJ2QUJ1UUEKinNAoCUp0RBQUAKF9FCgUEQJUUQa2EfEfpXexqtKrhPxH6V3sarSChjnmoPWf7qy1qY55qn9Z/urKQG6O6A1UQMgoogIU1QWzgVDTucKiuuYx5LP4vT3IOvDmAvr43VlQ7o6WPc83HsC156umoKAzRMaxrQWwt7T2ldcQryYWUkAbFDbrAaLyGNVhqaktYT0bNGi6qKc0j6yuBeS67rkraim6uVp0WPSgMu+2p0V2F9uvvZINeCRsbeleerbnzWRi2KF73WtY6DVccRrHOGUaDkslzi91ymx1MhlkuButeiYY2gWJc7kFVwqjdI4EMLnHyQvZ4HhEfSsdHIx8/N9+q0JAvD2BCWVktaAHXuI+wdpXu2MjpYTDT9F0ZtmdbyvR2LGjMUAfRmG7HC5kJuXf2VhkwoKd5mdljtoDv2hVAx2uiwqldNe80gI7LL5JjNY6oqnvzXzG62eKsYkrJ3NzHIHHLrcry8hLnXKztZCFRmrwgdSmZ5SK1cHrH08hjBJY52oW/HI5pEjTcHccivKw9Uhw3But+jqQ1oP7pOvcvNy4+9x6+HKyNeGtG7oZBbs1T+MOc/NDSvf6bBNSSwZQBY3WnRdCx4Nh/ReLPPX4+nhnll62q+I4nWRDM8QNB2bv9a0sMwp8TQJHXcN+9XJKwRM6uoK5PrmGO7XgHcC682XJnlNO1xwl3burDoI2N6w56dqyOIsQFPEGQk9I7qgWVTEccMYdHdxeTpbmsiMTTydPUHr8geS6cfDZ/LJ5+XmmX8cXeniLR1zd51ce9WoDY2sFyYLt0uF2Z+Kud2YTS7BLkNrrTlx2XC8PfLG+zy2zdeaxISC4k7BY+MVnjVcyBrj0UfWfbsCxx8P9zORrk5v7eFrtXY5UtcxxmMczOtdrjuf7LpgWKCWtaJpNH2zO5heYxOodLKXOIJJJuNtUlPI+MBzSV93CdZqPg53td19hrMMgxbBZaIPjcJB1HgjR429i+TV9JUUNXLS1UTopo3ZXNcLEL1HB+MvFWI3k9GbAjey9txhwzDxXhjMSpXsirqdlnEjzjRtf0dq39Yl19fGbqHZWcSoKvDqkwVcLonjt5jtCqrLYm6il+SBPJQRC+qiCAFQqFKgKB3ujdAoNfCPiP0rvY1WlVwj4h9K72NVpBQxzzVP6z/dWWtTHPNU/rP8AdWUgiKCgQNdRBFoLnBoFySgLbAFzth+JW1ST/s2ZzcjWyxZvPMhGzTr6VZkmJsAdALaIL2IYgfF3W0c7RYDTdxJXereXWHYuEOrx2DUoLHkvDRyCMk1mWBt6FXLzmJPaub3XQLM8k7qzhGH1WIVTYKWF8rtzlF7DtKp7lbPD2L1GETNlhuWE/tGh1sw7LoPcYNgE9NE1oEUcBtnqHnyj2NC1XQsfB4vHA2Jrdbtdq/vWRhuJ4TilV0sWIzRSv8qnnPUPo/38y9E+tdTWdNQWa1oHSR9dtu+23zqsqskQiizPu7LsNl5LifFy9joC52dpuDf6lv4tidFWNdlnLOQyO0J7N187xlx8Ydq21+RUVTqJTIcx3VdyYpHamyKjd0w3QZufQmag7wuAcL89FowFzN9islauFysmtBIbOGx7Vy5J627cV96WmOlYM0TtP4VbpsTqIRllhkPZlStgsbHZExvbq3ULy2y/XrmNnuLRxqV0dhE/N/5FU56utl2kEfduiRfVzNU8bWXuQb+hSTHH5Gr2y+1zpYi15eSXv7StOBtusQucDQRcNsrkDb2C48mW3Xjx0ZjCTc7Lu2AkAhqs0tPntpoFecxsURedLBeTLkenHB5zGpxTU+VmjiNV5kSmOGQnypjuf4R/f2LTx6djpyXvsCdAsGeZry4tGn7t+xfV8TDrjt8vy+Td04ynM64CaNzm6DnukBRG69jxNrBmF8zXNdky7k7FfVuBsWaxvQzdU6Ny33Drj+oXynBKoh4jLGnnc6L0/DtZO6tNVm6MR2DwTba5+dajNj1eIUlNi8Jpq+BsjdQ140Lfn5L55xNwvWYVeeIOnpb6PA1b6V6CDiDoYw6kka9r38zoe30HuK2sMxqkrAYZsozCxDjp6LK3VSXT5G66F9V77ijg5srHVuEht9S6G+/o/JeDljfE8tkY5jhuHCxCxZpqXZSVEELoqaKFRQlAFCdFECN0Gvg/xD6V3saraqYP8Q+ld7Gq2goY75mD1n+6spamO+ap/Wf7qy0ERsoggOy6QPETXTO3aOqO9cipU9WEN+coEhkMk7n9y6h19e9VaU6u9C7tPVQJM65OqEfUhc7m7RLJvYJpjYBgOw1QLyXJye+i5u3QELoTZlkkYuUX66IFYXZrtutrCOJ8Vwx1oql7ox+44kj8wsgXa2y5kIPV1uNUOL07vGaOKOqdtIOqSfSND84Xnpr5y0kkNOl1wddrAEWuc5uo+dAClA6ycix3uk/eKBmDQpoxdpQb5BUjOtkBUaXNIcCQRsUzkL3Qa9DiwyCOpGv8Y/qrrKkHWN4c09i80mje9jgWuLT3FccuGX49GHkZT1XqmT33XVha862XmmV87d3B3pC7sxaRo1jafnXG8GX474+Rj+vTsLALEhaNEI9CSvF/DUrfJhj9JuUkuO17m2bI2Mf+DbLlfFzydJ5eGL6LNX0VFF0kszG9tyvJ8RcWGcGGjBDebyvKzVEsri6SRzyeZN1wcSV04vCwwu8vdceXzs85rH1FjppZ5XSyPLjtcro8kdXTRSJvR01za55LmV7fjxW7ELrAxz3ADmVyiaXPWlT05LQQbFBZo4cjzrY2Nza9vStKjlPwXUTzuaJA15sRuLZQfrWc2SohjJAY4W2A1t2rriVRVNwSOmqIDGCWsDiLXucx/otIoYjWFk0csDWNJaA8AWDrdq1sFqIa6VoM5Y9o1BHWaP6hYEt5WkAWsu+ExsdMROx5Nuq5hs5vepKV9JwuunZI0C80Z0zdveFOJ8DosZhM8Fo6oi7X2tm7ivPYfXVVHDc2rorm5aAJR6eTl6TBcSpalp8XqLvtZ0Mos9tudt1ph8zr6Oooql1PUxlj2nY81WK+r47hdHi1NaZmWQC4cN2n/fJfOMZwqowybLKLxu8h42KzZpuXbO2UUOyCijyS3UUIKDYwf4h9K72NVtVMG+IH/Vd7Gq2gz8d81T+s/wB1Za1Md81T+s/3VlXQEIpUb6ICNXALnWOOq6xav/FVqk6IFp9My6tXCI2JXVhQM3WS52aLrmTckldCLRk83FckAKRM4oBA7NNVDe6I2QsgBXWip/GKlsfSMjB3c7YDtXJdYhZjj2oNmqpsHw42M/whNa4y6Rj0rHqZDK8uyNYOTWiwCAN26pT2KKXYJAnk0b6Ug3VR1/cSM0cnI6q5jQoOpF0LJhqAltqgOoQBCOoUuDugm6lu9EAdqlu9ALBAgI2PakcQO9BHGyMDDJKAUp19C7wANjLj8yB6lzS4BmwXJBEILdCxpeC7yb/WtTpHBoaGgXOmuqzqZ+XXQd45BW4X8suh2G2qsFqMOfkhLAXOI1Gptz07Vwx6o6euhit1WkuIIt3LvA97qhzC5l44yWgu5nS3tWbK90mKTOc4F0YDL8kR2pILuLtAOy60aSljHWAuQR3qvTNa+Rt7gE2vvZa0IYyKxFr9a/Z/vdWJXanZllyhoynmOSuV0UTm9K5jTPu17SWuae0FYtdjTKRpjaB0nbuFm03EcrZv2jQ5m1k3DT1FPjFRTsArTnje6zagDVvrD+q13eKYjCYpmNlYW9Yd3aF5uSpiq4WSNbYEag7/AFKth9fJh09g1xpiblttY+8d3cqmlTiHApMPJmpy6WmJNnW1b6VhndfS454Z4OkEjJGvGawFw4bLyXEWERx5quiB6Ld7Obf7LNiysBQqIKNNnBviB/1Xexqtqpg3xD6V3saraDPx7zVP6z/dWUtXHvNU/rP91ZSCKckEzQToEDRizHv7Aqk2quzWZFkHzqjKUCx+Uujd7LiNDdd4heW/IaoHnOoaOQXI7Jnm7rpSgRyjVCmagI2UKiiANFyup0jSDQIuPUCCHRoQCiKBJdwEG+UgTdx7EY90HU7Lkd115Lm7dB0jPVRISRHkuhQBAhEIlAFNkClcboISSUAOxBE9UXQRozPDfrXZ7uqG9i5waBzjz0ChQS6Zh1SgJ2DsCCxE+w3/ABsrMTyW6aDtVJt9tjdWG6Ruv82iDQw7M+OWUsNmkkPyX0AusqhcZHulIGZzttlarXCDDLFrg+wa0jQXJufSquH9WMOPp7lUbUH7NvWPK/aQf9+xVMRxMkFjXOvtuq1ZWOAyt0+dZj3FxJJ1TYaWR0huSSpTxmWUN70gGq1qGPxeAyvAzOFxcbBRV+F/QRxxEnTlfdWQxz7na41WNHUnpbjrNHJaUVa5zha409NlqVmx3pql+FylzcxicbvZbyT2gf0Ww5zZ2tla4Frxc94KwS9rmg5tQBY2sd0+F1nQzeLEAQvPVNvJd2egoaUcdofFJg+MXift3HsWaV7CrhjmjfTyDqv2PYeRXlKyB9NUPhkFnNNlLFlamDfEPpXexqtqpg3xA/6rvY1W1FZ2P+ap/Wf7qyr6LVx/zVP6z/dWSgPJWaa0cbpXC52aq7QS4N7Su9Q7QMHkgIOL+tmN1Uk3VseQbKo9Aisw6QF3M6KsFZPVia0b7lAlkr0yR26AJggEwQQqDUoJ27XQLIdEXcgluC8DvTu8tAFHaNJUCEp0A7UHMbLpGEp0CeNAx2XN266HZI5AGFdQdVybuuoQFBFAoATZJdEpdygLRfVK7rOtyRebBFgs033sg6tAEY9CXuUzNy6XHYSgbhAbJh6UAmZtfXRB1YDqPrsuzQXPYwWaCdr209K5NFiBbX0LrAB0ouDoNB3lByxlzi6NhJvqdTpvyUD2xQZQq9Y/NWus64acoPcEj3E7lBJHZjclIoogsUEXSTC/kt1KuVstuq07jUhLCBDTBuuZ2p7FVnlJKCB4bY8xqi2Y30VdzroA6INGGpNrafWrJDpm6aX3N7fP7FmQ3JvqVp073EBjOseduSRGxh9U2ekyyECaM5Trvbmlx6lZVU4mhs6aNuoHNv5hUYagUkwnfCycx+XmHVI7FYpcYpXTGSKB4aT5AjB/FaRxwb4gf9V3saraSnjhjgJgJMbpHOAIsW6DQp1lpnY/5qn9Z/urJGy1uIPNU/rP91ZIvdB1gA1ceWyWS5K6PIjYG315qu510DtOhVZ6sN0VZ+6BWC7wO0qxKbu0XKnF5L9guncblACuZ3TkpEBCbZAKFARqi7QKNSyHRAI7mS/YnB1KWLQOKLdkDBc3av8AQnJsLrmztKBnbJ2bJE42QRyVyYpHIA3ddQdFyG66DZA10pKKBKBXG6A0RKRxQM0ZnX5ArpbU6bhJHcNXU6hBXk5DuQa5w2PzJ5mkG9lzCDq2Rp0Oi6s0AO4Kq2RY9zDdriEGpFldYeTzuV3YHRRSSMJGUkk9ttvRqqNNXNBDZoxbtaP6f/iu4hXwSYeIIR1tLOy20/qfyQYwNzdMgNFLoIV1pG5pQSNBqVx5q1DljgJ/eKB6qS7tCf6Ko5M91ze65koCmaNUrQmvyQdGnYA2Vpk4iaNSBfZp1cqYOoAFyrPRsijzPOaQj6kHRtQZ5RHU6MA6rBoB3ntKSF7oJZIQ4ho62naFUc8mTNzXSR2me+pbqg9HRTioo2y6XLzf02C6qhw8b4Yf9Z3sar6DOx82ip/Wf7qymG3XOwWpxB5qm9Z/urIqDZoaPnQI+QucSSi06LkE7UHUHRcHrrs1cnoOkAsxzvmQRb1YWjt1Q5IFcl5pnJQgYKKIhAw0XJ+pXR2i5OOqB26RekojayhNmtCiASHQDtUGgSuN3ehFAW7pwlaExQApXIlKUEbuul1zG6cICgVClQQlKBmcAoU0QuSUDuAARaTlN0Ha6I8wOxAsz7iy5BNIbuQCAKEKWUQRounCDRomQKUCjzQOpQGNt3Bdp33s2+g0CWLqjNzCQnW6BXnkoEvNOAgIUJ0sN0CbJogScxQdoAGdY79oSSPLnXOqD3LmUE5oyHqhAIOQeg4d/wCWH/Wd/wCrVoLP4d/5Yf8AWd/6tWggzse83Tes/wB1Ycxu663ceH7KnPYX+xqwZN0CDQro0rnzTNKByVzdvZdErReVo70HWTSw7AuZTSG7ikKAFQKFEIIUzdAltqm2CBXlIBdwCLlIxd6B3eUgdBdTckpXnSyANTNSjZM1B0ChKBUQApTuiUCggT30SIhASlKJSlAF2YMrQuTRc2Xc7IB3pSQG37USL6dqSU62CBNzdQKKIISo3VBMEDBQlRBBCgNSoUWaaoHcdLLm/b0pkjvKQQBNdAIOKCbkLtfKLBIwWF+ahNyghvulJ1RQQHkgUQpZB6Dh/wD5Yf8AWd/6tV9UsCFsOt/Nd7Gq6goY8bU8HrO91YUoW3j5tDT+s/3VjOFwgroqEWKiBwU0Xlk9gXILtF5sntKBXHVAolBAFFEdzZAzQg4pjsubkCu3TRaNJSFdNmAIINkjtXJibC65oGTtSNXRqAoFQoFACgiUEBCJQUugl9EpUJUQPENbpydUIxYXUPtQTkSuRNzddJDZtguaCKKKIIEw2QRQFAopXFADqU9tErd7ooCNFzTO0al5IDeyjBcoJm7ICVFFEEKiKBKCXRbq4BInZo66D0WCG+Hn/Vd7Gq4qOBG+HE/znexqvIMviM2ipvWf7qyAVr8SC8VN6z/dWIDYoGlbfVcl1zXC5uGqAXVgaQt71XtrZd5NLN7AgVKUUEERaEE7dAgjlzcUziubkEAubLo7yrdiWPykb6koBJyCUKE3KIQEJwkbsmQG6BUugUAKiiCAqFBBAVBqbKIs3QOoN79iHK6hNmoEcbuUUCiCKKKBAQioFEEQKhKA1KBhsiEFEAfyCUKO3UQS6ZqUJwgKihSkoCSlUQQEDVPZKNE19EG/w/rhp/1nf+rVfVDh/wD5af8AWd/6tV9Bm8Q+Zp/Wf7qxHN1XpcQpG1bIwZnRlhcdGZr3t3jsVI4PH8rf9z/9kGNsNUl1tOwaM/5t/wByP1JfgWL5Y/7kfqQZDBd4C6PNytVmDRNdfxt5+hH6lPgeL5W/7kfqQY5UWx8DxfK3/cj9SnwNF8rf9yP1IMdupTkrWGDxAfGn/cj9ShweI/5t/wByP1IMZxSFbRwWI/5t/wByP1IfAkXyx/3I/UgyG6NJUOjVs/A0WUDxt/3I/UgcFiP+cf8Acj9SDETLY+BIvlkn3I/Uj8CxfK5PuR+pBjhMtYYLF8rf9yP1I/A0XyuT7kfqQY5OiUrZ+BYvlcn3I/Up8CxfK3/cj9SDH2QWz8DRfK3/AHI/Up8CxfLJPuR+pBjILa+BYvlj/uR+pT4Fi+Vv+5H6kGKUzdAtj4Fi+WP+5H6lBg0Xyt/3P/2QZG5shIbmy2Rg8Xyt/wByP1JfgWK9/HH/AHI/Ugxwotn4Fi+WSfcj9SnwLF8rf9yP1IMZQLY+BYvlj/uR+pH4Fi+Vv+5H6kGQotj4Gi+Vv+5H6kPgaL5W/wC5H6kGMiFsfAsXyt/3I/UiMGi+Vv8AuR+pBjqX0Wx8DRfK3/cj9SBwaI/5t/3I/UgxVAtn4Ei+WP8AuR+pEYLF8rf9yP1IMYBMTZa/wLF8rf8Acj9SnwLF8rk+5H6kGOTdBbPwLF8rf9z/APZT4Fi+Vv8AuR+pBjKNHNbPwLF8rf8Acj9SIwaL5W/7kfqQZAQJWz8DR/K3/cj9SHwJGf8AOP8AuR+pBY4fH/8AM+md7Gq+uNDTtpKUQtkMnXLrlttwO89i7IIgQmQQLZSyJ3UQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKplRUQDKpZFRALIgKBFBEyA3RQf//Z" style="width:100%;height:100%;object-fit:cover;object-position:center top" alt="Max"/>
+        </div>
+        <div style="position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(182,0,168,0.15);pointer-events:none;animation:pulse 3.5s ease-in-out infinite"></div>
+        <div style="position:absolute;inset:-44px;border-radius:50%;border:1px dashed rgba(215,226,234,0.04);pointer-events:none;animation:spin 25s linear infinite"></div>
+        <!-- Floating chip: Chess -->
+        <div style="position:absolute;top:12%;right:-80px;background:rgba(12,12,12,0.92);border:1px solid rgba(182,0,168,0.3);border-radius:0.65rem;padding:8px 14px;backdrop-filter:blur(12px);animation:floatY 3.2s ease-in-out infinite;white-space:nowrap">
+          <div style="font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.45;margin-bottom:2px">Chess</div>
+          <div style="font-size:0.82rem;font-weight:700;background:linear-gradient(90deg,#B600A8,#7621B0);-webkit-background-clip:text;-webkit-text-fill-color:transparent">National ♟</div>
+        </div>
+        <!-- Floating chip: Projects -->
+        <div style="position:absolute;bottom:20%;left:-85px;background:rgba(12,12,12,0.92);border:1px solid rgba(118,33,176,0.3);border-radius:0.65rem;padding:8px 14px;backdrop-filter:blur(12px);animation:floatY 3.9s ease-in-out infinite 0.6s;white-space:nowrap">
+          <div style="font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.45;margin-bottom:2px">Projects</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#D7E2EA">5+ Built 🚀</div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1.5rem">
+        <a href="https://wa.me/919753340579" class="contact-btn" target="_blank">Contact Me</a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(215,226,234,0.06);border-radius:1rem;overflow:hidden;border:1px solid rgba(215,226,234,0.06)">
+          <div style="background:#0C0C0C;padding:1rem 1.2rem;text-align:center">
+            <p class="hero-heading" style="font-size:1.4rem;font-weight:900;line-height:1">3+</p>
+            <p style="font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.35;margin-top:4px">Years</p>
+          </div>
+          <div style="background:#0C0C0C;padding:1rem 1.2rem;text-align:center">
+            <p class="hero-heading" style="font-size:1.4rem;font-weight:900;line-height:1">5+</p>
+            <p style="font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.35;margin-top:4px">Projects</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-in" style="display:flex;align-items:center;gap:0.75rem;margin-top:3.5rem;transition-delay:0.5s">
+      <div style="width:36px;height:1px;background:rgba(215,226,234,0.2)"></div>
+      <span style="font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;opacity:0.28">Scroll to explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<section style="padding:5rem 0;overflow:hidden;position:relative">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0C0C0C 0%,transparent 6%,transparent 94%,#0C0C0C 100%);z-index:10;pointer-events:none"></div>
+  <!-- ROW 1 -->
+  <div style="display:flex;gap:1.5rem;margin-bottom:1.5rem;width:max-content;animation:marqueeR 30s linear infinite">
+    <!-- Code editor -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0f0e17;border:1px solid rgba(215,226,234,0.07);position:relative;overflow:hidden;padding:1rem">
+      <div style="display:flex;gap:6px;margin-bottom:10px"><div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div><div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div><div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div><span style="font-family:monospace;font-size:0.55rem;opacity:0.3;margin-left:8px">portfolio.tsx</span></div>
+      <div style="font-family:monospace;font-size:0.68rem;line-height:1.8">
+        <div><span style="color:#7c3aed">const</span> <span style="color:#60a5fa">max</span> <span style="color:#e2e8f0">=</span> <span style="color:#f59e0b">{</span></div>
+        <div style="padding-left:1rem"><span style="color:#34d399">name</span><span style="color:#e2e8f0">:</span> <span style="color:#f87171">'Moksha'</span><span style="color:#e2e8f0">,</span></div>
+        <div style="padding-left:1rem"><span style="color:#34d399">passion</span><span style="color:#e2e8f0">:</span> <span style="color:#f87171">'AI + Design'</span><span style="color:#e2e8f0">,</span></div>
+        <div style="padding-left:1rem"><span style="color:#34d399">status</span><span style="color:#e2e8f0">:</span> <span style="color:#a78bfa">'building'</span></div>
+        <div><span style="color:#f59e0b">}</span></div>
+        <div><span style="color:#64748b">// </span><span style="color:#a78bfa">▋</span></div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c3aed,#B600A8,#BE4C00)"></div>
+    </div>
+    <!-- Chess board -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0a0a14;border:1px solid rgba(215,226,234,0.07);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+      <svg width="165" height="165" viewBox="0 0 160 160"><defs><pattern id="chess" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="rgba(182,0,168,0.14)"/><rect x="10" y="10" width="10" height="10" fill="rgba(182,0,168,0.14)"/></pattern></defs><rect width="160" height="160" fill="rgba(215,226,234,0.02)" rx="6"/><rect width="160" height="160" fill="url(#chess)" rx="6"/><circle cx="80" cy="80" r="74" fill="none" stroke="rgba(182,0,168,0.25)" stroke-width="1" stroke-dasharray="5 4"/><text x="80" y="88" text-anchor="middle" font-size="38" fill="rgba(215,226,234,0.9)">♛</text><text x="28" y="38" text-anchor="middle" font-size="18" fill="rgba(215,226,234,0.35)">♞</text><text x="132" y="132" text-anchor="middle" font-size="18" fill="rgba(215,226,234,0.35)">♜</text><text x="132" y="38" text-anchor="middle" font-size="18" fill="rgba(182,0,168,0.6)">♛</text></svg>
+      <div style="position:absolute;bottom:12px;left:16px;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35">Chess Analytics</div>
+      <div style="position:absolute;top:12px;right:12px;background:rgba(182,0,168,0.12);border:1px solid rgba(182,0,168,0.3);border-radius:5px;padding:3px 9px;font-size:0.58rem;color:rgba(182,0,168,0.9);letter-spacing:0.1em">National</div>
+    </div>
+    <!-- Neural net -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#060d18;border:1px solid rgba(215,226,234,0.07);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+      <svg width="285" height="175" viewBox="0 0 285 175" style="position:absolute">
+        <circle cx="38" cy="40" r="8" fill="rgba(182,0,168,0.25)" stroke="rgba(182,0,168,0.6)" stroke-width="1"/><circle cx="38" cy="87" r="8" fill="rgba(182,0,168,0.25)" stroke="rgba(182,0,168,0.6)" stroke-width="1"/><circle cx="38" cy="134" r="8" fill="rgba(182,0,168,0.25)" stroke="rgba(182,0,168,0.6)" stroke-width="1"/>
+        <circle cx="108" cy="25" r="8" fill="rgba(118,33,176,0.25)" stroke="rgba(118,33,176,0.6)" stroke-width="1"/><circle cx="108" cy="62" r="8" fill="rgba(118,33,176,0.25)" stroke="rgba(118,33,176,0.6)" stroke-width="1"/><circle cx="108" cy="99" r="8" fill="rgba(118,33,176,0.25)" stroke="rgba(118,33,176,0.6)" stroke-width="1"/><circle cx="108" cy="136" r="8" fill="rgba(118,33,176,0.25)" stroke="rgba(118,33,176,0.6)" stroke-width="1"/>
+        <circle cx="178" cy="40" r="8" fill="rgba(96,165,250,0.25)" stroke="rgba(96,165,250,0.6)" stroke-width="1"/><circle cx="178" cy="87" r="8" fill="rgba(96,165,250,0.25)" stroke="rgba(96,165,250,0.6)" stroke-width="1"/><circle cx="178" cy="134" r="8" fill="rgba(96,165,250,0.25)" stroke="rgba(96,165,250,0.6)" stroke-width="1"/>
+        <circle cx="248" cy="87" r="10" fill="rgba(52,211,153,0.25)" stroke="rgba(52,211,153,0.8)" stroke-width="1.5"/>
+        <line x1="46" y1="40" x2="100" y2="25" stroke="rgba(182,0,168,0.12)" stroke-width="0.8"/><line x1="46" y1="40" x2="100" y2="62" stroke="rgba(182,0,168,0.18)" stroke-width="1"/><line x1="46" y1="87" x2="100" y2="62" stroke="rgba(182,0,168,0.18)" stroke-width="1"/><line x1="46" y1="87" x2="100" y2="99" stroke="rgba(182,0,168,0.18)" stroke-width="1"/><line x1="46" y1="134" x2="100" y2="99" stroke="rgba(182,0,168,0.12)" stroke-width="0.8"/><line x1="46" y1="134" x2="100" y2="136" stroke="rgba(182,0,168,0.12)" stroke-width="0.8"/>
+        <line x1="116" y1="25" x2="170" y2="40" stroke="rgba(118,33,176,0.15)" stroke-width="0.8"/><line x1="116" y1="62" x2="170" y2="40" stroke="rgba(118,33,176,0.18)" stroke-width="1"/><line x1="116" y1="62" x2="170" y2="87" stroke="rgba(118,33,176,0.25)" stroke-width="1.3"/><line x1="116" y1="99" x2="170" y2="87" stroke="rgba(118,33,176,0.25)" stroke-width="1.3"/><line x1="116" y1="136" x2="170" y2="134" stroke="rgba(118,33,176,0.15)" stroke-width="0.8"/>
+        <line x1="186" y1="40" x2="238" y2="87" stroke="rgba(96,165,250,0.3)" stroke-width="1"/><line x1="186" y1="87" x2="238" y2="87" stroke="rgba(96,165,250,0.5)" stroke-width="1.5"/><line x1="186" y1="134" x2="238" y2="87" stroke="rgba(96,165,250,0.3)" stroke-width="1"/>
+      </svg>
+      <div style="position:absolute;bottom:12px;left:16px;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35">Neural Network</div>
+    </div>
+    <!-- Cricket stats -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0a0f0a;border:1px solid rgba(215,226,234,0.07);padding:1.2rem;position:relative;overflow:hidden">
+      <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35;margin-bottom:8px">CricVision AI — Live</div>
+      <div style="display:flex;gap:1rem;margin-bottom:12px">
+        <div style="flex:1"><div style="font-size:0.52rem;opacity:0.4;margin-bottom:2px">Avg</div><div style="font-size:1.1rem;font-weight:800;color:#34d399">347</div></div>
+        <div style="flex:1"><div style="font-size:0.52rem;opacity:0.4;margin-bottom:2px">Win%</div><div style="font-size:1.1rem;font-weight:800;color:#60a5fa">68%</div></div>
+        <div style="flex:1"><div style="font-size:0.52rem;opacity:0.4;margin-bottom:2px">AI Acc</div><div style="font-size:1.1rem;font-weight:800;color:#f59e0b">94%</div></div>
+      </div>
+      <div style="display:flex;gap:3px;align-items:flex-end;height:62px">
+        <div style="flex:1;background:rgba(52,211,153,0.3);border-radius:2px 2px 0 0;height:38%"></div><div style="flex:1;background:rgba(52,211,153,0.4);border-radius:2px 2px 0 0;height:62%"></div><div style="flex:1;background:rgba(52,211,153,0.35);border-radius:2px 2px 0 0;height:48%"></div><div style="flex:1;background:rgba(182,0,168,0.7);border-radius:2px 2px 0 0;height:88%"></div><div style="flex:1;background:rgba(52,211,153,0.5);border-radius:2px 2px 0 0;height:65%"></div><div style="flex:1;background:rgba(52,211,153,0.8);border-radius:2px 2px 0 0;height:100%"></div><div style="flex:1;background:rgba(96,165,250,0.6);border-radius:2px 2px 0 0;height:72%"></div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#34d399,#60a5fa)"></div>
+    </div>
+    <!-- Queue system mockup -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0d0a06;border:1px solid rgba(245,158,11,0.1);padding:1.2rem;position:relative;overflow:hidden">
+      <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35;margin-bottom:8px">Queue System — Live</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.15);border-radius:8px;padding:7px 10px">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:#f59e0b">1</div>
+          <div><div style="font-size:0.65rem;font-weight:600">Rahul S.</div><div style="font-size:0.5rem;opacity:0.4;letter-spacing:0.08em">Haircut + Trim</div></div>
+          <div style="margin-left:auto;font-size:0.55rem;color:#34d399;background:rgba(52,211,153,0.1);padding:2px 8px;border-radius:9999px">Now</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(215,226,234,0.06);border-radius:8px;padding:7px 10px">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(215,226,234,0.08);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;opacity:0.5">2</div>
+          <div><div style="font-size:0.65rem;font-weight:600;opacity:0.7">Amit K.</div><div style="font-size:0.5rem;opacity:0.3;letter-spacing:0.08em">Shave</div></div>
+          <div style="margin-left:auto;font-size:0.55rem;opacity:0.4">~15m</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(215,226,234,0.05);border-radius:8px;padding:7px 10px">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(215,226,234,0.05);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;opacity:0.35">3</div>
+          <div><div style="font-size:0.65rem;font-weight:600;opacity:0.5">Suresh M.</div><div style="font-size:0.5rem;opacity:0.25;letter-spacing:0.08em">Full Service</div></div>
+          <div style="margin-left:auto;font-size:0.55rem;opacity:0.3">~30m</div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#f59e0b,transparent)"></div>
+    </div>
+    <!-- Restaurant web app -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#080f08;border:1px solid rgba(52,211,153,0.08);padding:1.2rem;position:relative;overflow:hidden">
+      <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35;margin-bottom:6px">Ramesh Jalpan Griha</div>
+      <div style="font-size:0.85rem;font-weight:700;margin-bottom:10px;opacity:0.9">Today's Menu 🍽️</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:rgba(52,211,153,0.06);border-radius:6px;border:1px solid rgba(52,211,153,0.1)"><span style="font-size:0.62rem">Poha</span><span style="font-size:0.62rem;color:#34d399">₹30</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:rgba(52,211,153,0.04);border-radius:6px;border:1px solid rgba(52,211,153,0.07)"><span style="font-size:0.62rem">Samosa</span><span style="font-size:0.62rem;color:#34d399">₹15</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:rgba(52,211,153,0.04);border-radius:6px;border:1px solid rgba(52,211,153,0.07)"><span style="font-size:0.62rem">Chai</span><span style="font-size:0.62rem;color:#34d399">₹12</span></div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#34d399,transparent)"></div>
+    </div>
+    <!-- Duplicate 1st card for seamless loop -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0f0e17;border:1px solid rgba(215,226,234,0.07);padding:1rem;position:relative;overflow:hidden">
+      <div style="display:flex;gap:6px;margin-bottom:10px"><div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div><div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div><div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div></div>
+      <div style="font-family:monospace;font-size:0.68rem;line-height:1.8"><div><span style="color:#7c3aed">const</span> <span style="color:#60a5fa">max</span> <span style="color:#e2e8f0">=</span> <span style="color:#f59e0b">{</span></div><div style="padding-left:1rem"><span style="color:#34d399">name</span><span style="color:#e2e8f0">:</span> <span style="color:#f87171">'Moksha'</span></div><div style="padding-left:1rem"><span style="color:#34d399">status</span><span style="color:#e2e8f0">:</span> <span style="color:#a78bfa">'building'</span></div><div><span style="color:#f59e0b">}</span></div></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c3aed,#B600A8,#BE4C00)"></div>
+    </div>
+  </div>
+
+  <!-- ROW 2 -->
+  <div style="display:flex;gap:1.5rem;width:max-content;animation:marqueeL 34s linear infinite">
+    <!-- Brand -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0c0c0c;border:1px solid rgba(215,226,234,0.07);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+      <div style="width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#18011F,#B600A8,#7621B0);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff">M</div>
+      <div style="text-align:center"><div style="font-size:0.9rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase">MAX</div><div style="font-size:0.55rem;opacity:0.3;letter-spacing:0.16em;text-transform:uppercase;margin-top:4px">Developer & Creator</div></div>
+      <div style="display:flex;gap:7px"><div style="width:14px;height:14px;border-radius:50%;background:#B600A8"></div><div style="width:14px;height:14px;border-radius:50%;background:#7621B0"></div><div style="width:14px;height:14px;border-radius:50%;background:#BE4C00"></div><div style="width:14px;height:14px;border-radius:50%;background:rgba(215,226,234,0.4)"></div></div>
+      <div style="position:absolute;bottom:12px;left:16px;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.25">Brand Identity</div>
+    </div>
+    <!-- Python ML -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0a0f0d;border:1px solid rgba(215,226,234,0.07);padding:1rem;position:relative;overflow:hidden">
+      <div style="display:flex;gap:6px;margin-bottom:10px"><div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div><div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div><div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div></div>
+      <div style="font-family:monospace;font-size:0.67rem;line-height:1.75"><div><span style="color:#f59e0b">import</span> <span style="color:#60a5fa">numpy</span> <span style="color:#f59e0b">as</span> <span style="color:#34d399">np</span></div><div><span style="color:#f59e0b">from</span> <span style="color:#60a5fa">sklearn</span> <span style="color:#f59e0b">import</span> <span style="color:#34d399">ensemble</span></div><div style="margin-top:4px"><span style="color:#64748b"># Train prediction model</span></div><div><span style="color:#a78bfa">def</span> <span style="color:#60a5fa">predict</span><span style="color:#e2e8f0">(data):</span></div><div style="padding-left:1rem"><span style="color:#f59e0b">return</span> <span style="color:#34d399">model</span><span style="color:#e2e8f0">.fit(data)</span></div><div style="color:#34d399;opacity:0.8">✓ Accuracy: 94.3%</div></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#34d399,#60a5fa,#a78bfa)"></div>
+    </div>
+    <!-- Portfolio preview -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#080808;border:1px solid rgba(215,226,234,0.07);overflow:hidden">
+      <div style="height:28px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(215,226,234,0.05);display:flex;align-items:center;padding:0 12px;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#ff5f57"></div><div style="width:8px;height:8px;border-radius:50%;background:#febc2e"></div><div style="width:8px;height:8px;border-radius:50%;background:#28c840"></div><div style="flex:1;height:12px;background:rgba(215,226,234,0.05);border-radius:9999px;margin-left:6px"></div></div>
+      <div style="padding:14px;background:linear-gradient(135deg,#0C0C0C,#120818);height:calc(100% - 28px);display:flex;flex-direction:column;justify-content:center;gap:10px">
+        <div style="font-size:0.85rem;font-weight:900;letter-spacing:-0.02em;background:linear-gradient(180deg,#646973,#BBCCD7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">HI, I'M MAX</div>
+        <div style="width:70%;height:3px;background:rgba(215,226,234,0.1);border-radius:2px"></div>
+        <div style="width:50%;height:3px;background:rgba(215,226,234,0.06);border-radius:2px"></div>
+        <div style="width:90px;height:20px;background:linear-gradient(123deg,#18011F,#B600A8,#7621B0);border-radius:9999px;margin-top:6px"></div>
+      </div>
+    </div>
+    <!-- Radar / skills -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#080d14;border:1px solid rgba(215,226,234,0.07);padding:1.2rem;position:relative;overflow:hidden">
+      <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.35;margin-bottom:8px">Skills Radar</div>
+      <div style="display:flex;align-items:center;justify-content:center;height:150px">
+        <svg width="145" height="135" viewBox="0 0 145 135">
+          <polygon points="72,8 122,42 108,102 36,102 22,42" fill="rgba(182,0,168,0.05)" stroke="rgba(215,226,234,0.08)" stroke-width="0.5"/>
+          <polygon points="72,22 108,48 98,90 46,90 36,48" fill="rgba(182,0,168,0.04)" stroke="rgba(215,226,234,0.06)" stroke-width="0.5"/>
+          <polygon points="72,36 94,56 88,80 56,80 50,56" fill="rgba(182,0,168,0.03)" stroke="rgba(215,226,234,0.05)" stroke-width="0.5"/>
+          <polygon points="72,14 118,44 102,96 42,96 26,44" fill="rgba(182,0,168,0.18)" stroke="rgba(182,0,168,0.5)" stroke-width="1"/>
+          <circle cx="72" cy="14" r="3" fill="#B600A8"/><circle cx="118" cy="44" r="3" fill="#B600A8"/><circle cx="102" cy="96" r="3" fill="#B600A8"/><circle cx="42" cy="96" r="3" fill="#B600A8"/><circle cx="26" cy="44" r="3" fill="#B600A8"/>
+          <text x="72" y="6" text-anchor="middle" font-size="8" fill="rgba(215,226,234,0.45)">ML</text>
+          <text x="130" y="46" text-anchor="start" font-size="8" fill="rgba(215,226,234,0.45)">Code</text>
+          <text x="106" y="114" text-anchor="middle" font-size="8" fill="rgba(215,226,234,0.45)">Design</text>
+          <text x="38" y="114" text-anchor="middle" font-size="8" fill="rgba(215,226,234,0.45)">Chess</text>
+          <text x="15" y="46" text-anchor="end" font-size="8" fill="rgba(215,226,234,0.45)">Video</text>
+        </svg>
+      </div>
+    </div>
+    <!-- Terminal -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0a0a0a;border:1px solid rgba(215,226,234,0.07);padding:1rem;position:relative;overflow:hidden">
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div><div style="width:10px;height:10px;border-radius:50%;background:#febc2e"></div><div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div><span style="font-size:0.58rem;opacity:0.25;margin-left:8px;font-family:monospace">zsh — max</span></div>
+      <div style="font-family:monospace;font-size:0.67rem;line-height:1.85">
+        <div><span style="color:#34d399">max@dev</span><span style="color:#60a5fa"> ~/proj</span><span style="color:#D7E2EA"> $ npm run build</span></div>
+        <div style="color:#64748b">▶ Vite building...</div><div style="color:#34d399">✓ Done in 380ms</div>
+        <div><span style="color:#34d399">max@dev</span><span style="color:#60a5fa"> ~/proj</span><span style="color:#D7E2EA"> $ git push</span></div>
+        <div style="color:#64748b">→ Deployed ✓</div>
+        <div><span style="color:#a78bfa">▋</span></div>
+      </div>
+    </div>
+    <!-- Duplicate brand for loop -->
+    <div class="mcard" style="width:340px;height:210px;border-radius:1rem;flex-shrink:0;background:#0c0c0c;border:1px solid rgba(215,226,234,0.07);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px">
+      <div style="width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#18011F,#B600A8,#7621B0);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff">M</div>
+      <div style="text-align:center"><div style="font-size:0.9rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase">MAX</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" style="min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 5vw;text-align:center;position:relative">
+  <div style="position:absolute;top:10%;left:5%;width:260px;height:260px;background:radial-gradient(circle,rgba(182,0,168,0.055) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:10%;right:5%;width:220px;height:220px;background:radial-gradient(circle,rgba(118,33,176,0.07) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="fade-in">
+    <p style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;opacity:0.3;margin-bottom:1.5rem">About Me</p>
+    <h2 class="hero-heading" style="font-size:clamp(2rem,5.5vw,4.5rem);font-weight:800;margin-bottom:2.5rem;letter-spacing:-0.02em">Who I Am</h2>
+  </div>
+  <div class="fade-in" id="animText" style="transition-delay:0.2s;max-width:580px">
+    <p id="aboutPara" style="font-size:clamp(0.95rem,1.8vw,1.2rem);font-weight:300;line-height:1.95;color:rgba(215,226,234,0.75)"></p>
+  </div>
+  <div class="fade-in" style="margin-top:2.5rem;transition-delay:0.4s">
+    <a href="https://wa.me/919753340579" class="contact-btn" target="_blank">Contact Me</a>
+  </div>
+  <div class="fade-in" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:4rem;background:rgba(215,226,234,0.05);border-radius:1.25rem;overflow:hidden;border:1px solid rgba(215,226,234,0.06);max-width:560px;width:100%;transition-delay:0.5s">
+    <div style="background:#0C0C0C;padding:1.4rem 1rem;text-align:center"><div style="font-size:1.3rem;margin-bottom:5px">⚛️</div><div style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.38">React</div></div>
+    <div style="background:#0C0C0C;padding:1.4rem 1rem;text-align:center"><div style="font-size:1.3rem;margin-bottom:5px">🐍</div><div style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.38">Python</div></div>
+    <div style="background:#0C0C0C;padding:1.4rem 1rem;text-align:center"><div style="font-size:1.3rem;margin-bottom:5px">🤖</div><div style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.38">ML/AI</div></div>
+    <div style="background:#0C0C0C;padding:1.4rem 1rem;text-align:center"><div style="font-size:1.3rem;margin-bottom:5px">♟️</div><div style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.38">Chess</div></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" style="background:#F0EEE8;border-radius:2.5rem 2.5rem 0 0;padding:6rem 5vw;color:#0C0C0C">
+  <div class="fade-in" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:1rem">
+    <div>
+      <p style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;opacity:0.3;margin-bottom:0.8rem">What I Do</p>
+      <h2 style="font-size:clamp(2rem,5.5vw,4.5rem);font-weight:900;letter-spacing:-0.02em;color:#0C0C0C;line-height:1">Services</h2>
+    </div>
+    <a href="https://wa.me/919753340579" target="_blank" style="background:#0C0C0C;color:#D7E2EA;border:none;border-radius:9999px;padding:12px 28px;font-family:'Kanit',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;text-decoration:none">Let's Talk ↗</a>
+  </div>
+  <div class="svc-item fade-in" style="display:flex;align-items:center;gap:2.5rem;padding:2rem 1rem;border-top:1px solid rgba(12,12,12,0.08);transition-delay:0.08s;border-radius:0.5rem">
+    <span style="font-size:clamp(1.8rem,4.5vw,3.8rem);font-weight:900;opacity:0.08;color:#0C0C0C;flex-shrink:0;min-width:4.5rem">01</span>
+    <div style="flex:1"><h3 style="font-size:clamp(1rem,2.2vw,1.55rem);font-weight:700;margin-bottom:0.35rem;color:#0C0C0C">Frontend Development</h3><p style="font-size:0.82rem;font-weight:300;opacity:0.5;line-height:1.65">Modern responsive websites with smooth animations, clean UI, and premium interactions.</p></div>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0"><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">React</span><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">TS</span></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+  <div class="svc-item fade-in" style="display:flex;align-items:center;gap:2.5rem;padding:2rem 1rem;border-top:1px solid rgba(12,12,12,0.08);transition-delay:0.16s;border-radius:0.5rem">
+    <span style="font-size:clamp(1.8rem,4.5vw,3.8rem);font-weight:900;opacity:0.08;color:#0C0C0C;flex-shrink:0;min-width:4.5rem">02</span>
+    <div style="flex:1"><h3 style="font-size:clamp(1rem,2.2vw,1.55rem);font-weight:700;margin-bottom:0.35rem;color:#0C0C0C">UI/UX Design</h3><p style="font-size:0.82rem;font-weight:300;opacity:0.5;line-height:1.65">Minimal and aesthetic interfaces focused on user experience and visual storytelling.</p></div>
+    <div style="display:flex;gap:0.45rem;flex-shrink:0"><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">Figma</span></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+  <div class="svc-item fade-in" style="display:flex;align-items:center;gap:2.5rem;padding:2rem 1rem;border-top:1px solid rgba(12,12,12,0.08);transition-delay:0.24s;border-radius:0.5rem">
+    <span style="font-size:clamp(1.8rem,4.5vw,3.8rem);font-weight:900;opacity:0.08;color:#0C0C0C;flex-shrink:0;min-width:4.5rem">03</span>
+    <div style="flex:1"><h3 style="font-size:clamp(1rem,2.2vw,1.55rem);font-weight:700;margin-bottom:0.35rem;color:#0C0C0C">AI & ML Projects</h3><p style="font-size:0.82rem;font-weight:300;opacity:0.5;line-height:1.65">Machine learning experiments, AI tools, automation systems, and smart workflows.</p></div>
+    <div style="display:flex;gap:0.45rem;flex-shrink:0"><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">Python</span><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">TF</span></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+  <div class="svc-item fade-in" style="display:flex;align-items:center;gap:2.5rem;padding:2rem 1rem;border-top:1px solid rgba(12,12,12,0.08);transition-delay:0.32s;border-radius:0.5rem">
+    <span style="font-size:clamp(1.8rem,4.5vw,3.8rem);font-weight:900;opacity:0.08;color:#0C0C0C;flex-shrink:0;min-width:4.5rem">04</span>
+    <div style="flex:1"><h3 style="font-size:clamp(1rem,2.2vw,1.55rem);font-weight:700;margin-bottom:0.35rem;color:#0C0C0C">Video Editing</h3><p style="font-size:0.82rem;font-weight:300;opacity:0.5;line-height:1.65">Cinematic edits, motion graphics, and social media visuals with strong storytelling.</p></div>
+    <div style="display:flex;gap:0.45rem;flex-shrink:0"><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">Pr</span><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">Ae</span></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+  <div class="svc-item fade-in" style="display:flex;align-items:center;gap:2.5rem;padding:2rem 1rem;border-top:1px solid rgba(12,12,12,0.08);border-bottom:1px solid rgba(12,12,12,0.08);transition-delay:0.4s;border-radius:0.5rem">
+    <span style="font-size:clamp(1.8rem,4.5vw,3.8rem);font-weight:900;opacity:0.08;color:#0C0C0C;flex-shrink:0;min-width:4.5rem">05</span>
+    <div style="flex:1"><h3 style="font-size:clamp(1rem,2.2vw,1.55rem);font-weight:700;margin-bottom:0.35rem;color:#0C0C0C">Branding & Content</h3><p style="font-size:0.82rem;font-weight:300;opacity:0.5;line-height:1.65">Creative identity systems, personal branding, and digital content experiences.</p></div>
+    <div style="display:flex;gap:0.45rem;flex-shrink:0"><span style="background:rgba(12,12,12,0.07);border-radius:9999px;padding:4px 10px;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(12,12,12,0.45)">Ps</span></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" style="background:#0C0C0C;padding:6rem 5vw">
+  <div class="fade-in" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:1rem">
+    <div>
+      <p style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;opacity:0.28;margin-bottom:0.8rem">Selected Work</p>
+      <h2 class="hero-heading" style="font-size:clamp(2rem,5.5vw,4.5rem);font-weight:900;letter-spacing:-0.02em;line-height:1">Projects</h2>
+    </div>
+    <span style="font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.3">(3 projects)</span>
+  </div>
+
+  <!-- PROJECT 01: Ramesh Jalpan Griha -->
+  <div class="fade-in project-card" style="border:1px solid rgba(215,226,234,0.07);border-radius:1.5rem;padding:2.5rem;margin-bottom:2rem;background:rgba(255,255,255,0.015);transition-delay:0.1s;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(52,211,153,0.04) 0%,transparent 65%);pointer-events:none"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;gap:1rem">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+          <span style="font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.32">Restaurant Web App</span>
+          <span style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);border-radius:9999px;padding:2px 10px;font-size:0.52rem;color:#34d399;letter-spacing:0.1em;text-transform:uppercase">Web</span>
+        </div>
+        <h3 style="font-size:clamp(1.3rem,3vw,2.2rem);font-weight:900;letter-spacing:-0.02em;line-height:1.1">Ramesh Jalpan<br/>Griha</h3>
+        <p style="font-size:0.8rem;font-weight:300;opacity:0.42;margin-top:0.6rem;max-width:380px;line-height:1.65">Full-stack web application for a local Indian snack shop — digital menu, order tracking, and admin panel for managing daily specials.</p>
+      </div>
+      <span class="hero-heading" style="font-size:clamp(3rem,8vw,7rem);font-weight:900;opacity:0.07;line-height:1;flex-shrink:0">01</span>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin-bottom:2rem">
+      <div style="height:155px;border-radius:1rem;background:linear-gradient(135deg,#040d08,#0b1f0e);border:1px solid rgba(52,211,153,0.1);padding:1.2rem;position:relative;overflow:hidden">
+        <div style="font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.38;margin-bottom:6px">Today's Menu</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(52,211,153,0.07);border-radius:5px"><span style="font-size:0.6rem">🥘 Poha</span><span style="font-size:0.6rem;color:#34d399">₹30</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(52,211,153,0.04);border-radius:5px"><span style="font-size:0.6rem">🫓 Samosa</span><span style="font-size:0.6rem;color:#34d399">₹15</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(52,211,153,0.04);border-radius:5px"><span style="font-size:0.6rem">☕ Chai</span><span style="font-size:0.6rem;color:#34d399">₹12</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(52,211,153,0.04);border-radius:5px"><span style="font-size:0.6rem">🍜 Kachori</span><span style="font-size:0.6rem;color:#34d399">₹20</span></div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#34d399,transparent)"></div>
+      </div>
+      <div style="height:155px;border-radius:1rem;background:linear-gradient(135deg,#080f0a,#0f1f12);border:1px solid rgba(52,211,153,0.08);padding:1rem;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.35">Orders Today</div>
+        <div><div style="font-size:1.7rem;font-weight:800;color:#34d399">142</div><div style="font-size:0.55rem;opacity:0.35">↑ 18% vs yesterday</div></div>
+        <svg viewBox="0 0 55 28" width="55" height="28"><polyline points="0,24 8,20 16,22 24,14 32,16 42,8 55,5" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div style="height:155px;border-radius:1rem;background:linear-gradient(135deg,#0d0a04,#1a1204);border:1px solid rgba(245,158,11,0.1);padding:1rem;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.35">Rating</div>
+        <div><div style="font-size:1.7rem;font-weight:800;color:#f59e0b">4.8 ⭐</div><div style="font-size:0.55rem;opacity:0.35">200+ reviews</div></div>
+        <div style="height:5px;background:rgba(245,158,11,0.15);border-radius:3px"><div style="width:96%;height:100%;background:#f59e0b;border-radius:3px"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+      <button class="live-btn">View Project ↗</button>
+    </div>
+  </div>
+
+  <!-- PROJECT 02: Anil Gents Parlour Queue System -->
+  <div class="fade-in project-card" style="border:1px solid rgba(215,226,234,0.07);border-radius:1.5rem;padding:2.5rem;margin-bottom:2rem;background:rgba(255,255,255,0.015);transition-delay:0.2s;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(245,158,11,0.03) 0%,transparent 65%);pointer-events:none"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;gap:1rem">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+          <span style="font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.32">Queue Management System</span>
+          <span style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:9999px;padding:2px 10px;font-size:0.52rem;color:#f59e0b;letter-spacing:0.1em;text-transform:uppercase">App</span>
+        </div>
+        <h3 style="font-size:clamp(1.3rem,3vw,2.2rem);font-weight:900;letter-spacing:-0.02em;line-height:1.1">Anil Gents<br/>Parlour</h3>
+        <p style="font-size:0.8rem;font-weight:300;opacity:0.42;margin-top:0.6rem;max-width:380px;line-height:1.65">Smart queue management system for a local barber shop — customers join queue digitally, get live wait-time updates, and barbers manage workflow seamlessly.</p>
+      </div>
+      <span class="hero-heading" style="font-size:clamp(3rem,8vw,7rem);font-weight:900;opacity:0.07;line-height:1;flex-shrink:0">02</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+      <div style="height:175px;border-radius:1rem;background:linear-gradient(135deg,#0d0a04,#1a1002);border:1px solid rgba(245,158,11,0.1);padding:1.2rem;overflow:hidden">
+        <div style="font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.35;margin-bottom:8px">Live Queue</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.15);border-radius:7px;padding:7px 9px">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:#f59e0b;flex-shrink:0">1</div>
+            <div style="flex:1"><div style="font-size:0.62rem;font-weight:600">Rahul S.</div><div style="font-size:0.48rem;opacity:0.4">Haircut + Trim</div></div>
+            <div style="font-size:0.52rem;color:#34d399;background:rgba(52,211,153,0.1);padding:2px 7px;border-radius:9999px;white-space:nowrap">Now ✓</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(215,226,234,0.05);border-radius:7px;padding:7px 9px">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(215,226,234,0.07);display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;opacity:0.5;flex-shrink:0">2</div>
+            <div style="flex:1"><div style="font-size:0.62rem;font-weight:600;opacity:0.65">Amit K.</div><div style="font-size:0.48rem;opacity:0.3">Shave</div></div>
+            <div style="font-size:0.5rem;opacity:0.35">~12m</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(215,226,234,0.04);border-radius:7px;padding:7px 9px">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(215,226,234,0.04);display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;opacity:0.35;flex-shrink:0">3</div>
+            <div style="flex:1"><div style="font-size:0.62rem;font-weight:600;opacity:0.45">Suresh M.</div><div style="font-size:0.48rem;opacity:0.25">Full Service</div></div>
+            <div style="font-size:0.5rem;opacity:0.28">~28m</div>
+          </div>
+        </div>
+      </div>
+      <div style="height:175px;border-radius:1rem;background:linear-gradient(135deg,#090909,#111108);border:1px solid rgba(245,158,11,0.08);padding:1.2rem;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.35">Stats</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:0.58rem;opacity:0.5">Avg Wait</span><span style="font-size:0.58rem;color:#f59e0b">14 min</span></div><div style="height:4px;background:rgba(215,226,234,0.06);border-radius:2px"><div style="width:55%;height:100%;background:#f59e0b;border-radius:2px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:0.58rem;opacity:0.5">Served Today</span><span style="font-size:0.58rem;color:#34d399">23</span></div><div style="height:4px;background:rgba(215,226,234,0.06);border-radius:2px"><div style="width:77%;height:100%;background:#34d399;border-radius:2px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:0.58rem;opacity:0.5">Satisfaction</span><span style="font-size:0.58rem;color:#a78bfa">98%</span></div><div style="height:4px;background:rgba(215,226,234,0.06);border-radius:2px"><div style="width:98%;height:100%;background:#a78bfa;border-radius:2px"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap"><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">PWA</span></div>
+      <button class="live-btn">View Project ↗</button>
+    </div>
+  </div>
+
+  <!-- PROJECT 03: Portfolio -->
+  <div class="fade-in project-card" style="border:1px solid rgba(215,226,234,0.07);border-radius:1.5rem;padding:2.5rem;background:rgba(255,255,255,0.015);transition-delay:0.3s;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(182,0,168,0.03) 0%,transparent 65%);pointer-events:none"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;gap:1rem">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem">
+          <span style="font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.32">Personal Brand</span>
+          <span style="background:rgba(182,0,168,0.1);border:1px solid rgba(182,0,168,0.25);border-radius:9999px;padding:2px 10px;font-size:0.52rem;color:#B600A8;letter-spacing:0.1em;text-transform:uppercase">v2</span>
+        </div>
+        <h3 style="font-size:clamp(1.3rem,3vw,2.2rem);font-weight:900;letter-spacing:-0.02em">Max Portfolio v2</h3>
+        <p style="font-size:0.8rem;font-weight:300;opacity:0.42;margin-top:0.6rem;max-width:380px;line-height:1.65">Ultra-modern dark portfolio with cinematic animations — React, TypeScript, Framer Motion. Award-winning aesthetic, fully responsive.</p>
+      </div>
+      <span class="hero-heading" style="font-size:clamp(3rem,8vw,7rem);font-weight:900;opacity:0.07;line-height:1;flex-shrink:0">03</span>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:2rem">
+      <div style="height:160px;border-radius:1rem;background:#0d0d0d;border:1px solid rgba(215,226,234,0.07);overflow:hidden">
+        <div style="height:26px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(215,226,234,0.05);display:flex;align-items:center;padding:0 10px;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#ff5f57"></div><div style="width:8px;height:8px;border-radius:50%;background:#febc2e"></div><div style="width:8px;height:8px;border-radius:50%;background:#28c840"></div><div style="flex:1;height:11px;background:rgba(215,226,234,0.05);border-radius:9999px;margin-left:6px"></div></div>
+        <div style="padding:12px;background:linear-gradient(135deg,#0C0C0C,#120818);height:calc(100% - 26px);display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:0.78rem;font-weight:900;letter-spacing:-0.02em;background:linear-gradient(180deg,#646973,#BBCCD7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">HI, I'M MAX</div>
+          <div style="width:72%;height:3px;background:rgba(215,226,234,0.1);border-radius:2px"></div>
+          <div style="width:48%;height:3px;background:rgba(215,226,234,0.06);border-radius:2px"></div>
+          <div style="width:88px;height:18px;background:linear-gradient(123deg,#18011F,#B600A8,#7621B0);border-radius:9999px;margin-top:4px"></div>
+        </div>
+      </div>
+      <div style="height:160px;border-radius:1rem;background:#080808;border:1px solid rgba(215,226,234,0.06);padding:1rem;display:flex;flex-direction:column;gap:7px;justify-content:center">
+        <div style="font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.28;margin-bottom:3px">Stack</div>
+        <div style="display:flex;align-items:center;gap:7px"><div style="width:5px;height:5px;border-radius:50%;background:#61dafb"></div><span style="font-size:0.62rem;opacity:0.55;font-family:monospace">React 18</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><div style="width:5px;height:5px;border-radius:50%;background:#3178c6"></div><span style="font-size:0.62rem;opacity:0.55;font-family:monospace">TypeScript</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><div style="width:5px;height:5px;border-radius:50%;background:#B600A8"></div><span style="font-size:0.62rem;opacity:0.55;font-family:monospace">Framer Motion</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><div style="width:5px;height:5px;border-radius:50%;background:#38bdf8"></div><span style="font-size:0.62rem;opacity:0.55;font-family:monospace">Tailwind CSS</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Framer</span><span class="tag">Vite</span></div>
+      <button class="live-btn">View Project ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer" style="background:#0C0C0C;border-top:1px solid rgba(215,226,234,0.05);padding:3.5rem 5vw">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2.5rem">
+    <div>
+      <p style="font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;opacity:0.28;margin-bottom:4px">Built by</p>
+      <p style="font-size:1.4rem;font-weight:900;letter-spacing:0.06em;background:linear-gradient(90deg,#D7E2EA,#8899AA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Max</p>
+    </div>
+    <div style="flex:1;max-width:260px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#18011F,#B600A8,#7621B0);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem">M</div>
+      <p style="font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.22">Developer & Creator</p>
+    </div>
+    <div style="display:flex;gap:1.5rem;align-items:center">
+      <!-- WhatsApp -->
+      <a href="https://wa.me/919753340579" target="_blank" aria-label="WhatsApp" class="social-icon">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/mokshakaushik_45/" target="_blank" aria-label="Instagram" class="social-icon">
+        <svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <!-- GitHub -->
+      <a href="https://github.com/mokshacodes-9" target="_blank" aria-label="GitHub" class="social-icon">
+        <svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+      </a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(215,226,234,0.04);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <p style="font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.18">© 2025 Max. All rights reserved.</p>
+    <p style="font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.18">Designed & Developed by Max</p>
+  </div>
+</footer>
+
+<script>
+const aboutText = "I'm Max, a student, creator, coder, chess national player, and cricket enthusiast. I enjoy building aesthetic digital experiences, exploring AI and machine learning, and creating projects that combine creativity with technology.";
+const para = document.getElementById('aboutPara');
+let revealed = false;
+function revealText(){
+  if(revealed) return; revealed = true;
+  let i = 0; para.textContent='';
+  function next(){
+    if(i<aboutText.length){
+      const s=document.createElement('span');
+      s.style.cssText='opacity:0;transition:opacity 0.04s ease';
+      s.textContent=aboutText[i]; para.appendChild(s);
+      setTimeout(()=>{s.style.opacity='1'},15);
+      i++; setTimeout(next,24);
+    }
+  }
+  next();
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');if(e.target.id==='animText')revealText();}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+const mag=document.getElementById('magnet');
+if(mag){
+  mag.addEventListener('mousemove',e=>{
+    const r=mag.getBoundingClientRect();
+    const dx=(e.clientX-(r.left+r.width/2))*0.12;
+    const dy=(e.clientY-(r.top+r.height/2))*0.12;
+    mag.style.cssText='animation:none;transform:translate('+dx+'px,'+dy+'px);transition:transform 0.1s ease;cursor:crosshair;flex-shrink:0;position:relative';
+  });
+  mag.addEventListener('mouseleave',()=>{mag.style.cssText='animation:floatY 4.5s ease-in-out infinite;cursor:crosshair;flex-shrink:0;position:relative'});
+}
+document.querySelectorAll('.svc-item').forEach(item=>{
+  item.addEventListener('mouseenter',()=>{item.style.paddingLeft='2.5rem'});
+  item.addEventListener('mouseleave',()=>{item.style.paddingLeft='1rem'});
+});
+</script>
+</body>
+</html>
